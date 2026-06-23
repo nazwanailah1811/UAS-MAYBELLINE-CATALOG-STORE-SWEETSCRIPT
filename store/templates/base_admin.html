@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard - Maybelline{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f9fa;
+            color: #1A0A12;
+        }
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #FF2D8A 0%, #FF6FB1 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .sidebar-brand {
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .sidebar-brand h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .sidebar-brand p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 4px 12px;
+            border-radius: 12px;
+        }
+        .menu-item:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .menu-item.active {
+            background: rgba(255,255,255,0.25);
+        }
+        .menu-item i {
+            width: 24px;
+            font-size: 18px;
+        }
+        .menu-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .menu-item.back-store {
+            margin-top: 20px;
+            border: 1px dashed rgba(255,255,255,0.3);
+        }
+        .menu-item.back-store:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Main Content */
+        .admin-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 24px 32px;
+        }
+        .admin-header {
+            background: white;
+            border-radius: 20px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .header-title h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1A0A12;
+        }
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .user-info {
+            text-align: right;
+        }
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .user-role {
+            font-size: 12px;
+            color: #7B6B74;
+        }
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+        .content-box {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        
+        .btn-edit {
+            background: #FF2D8A;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+        .btn-delete {
+            background: #F44336;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        .badge-admin {
+            background: #FFE8F3;
+            color: #FF2D8A;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .badge-customer {
+            background: #E8F5E9;
+            color: #00C853;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .badge-active { color: #00C853; }
+        .badge-inactive { color: #F44336; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            padding: 12px;
+            text-align: left;
+            background: #F5EFF3;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #EDD8E5;
+        }
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #f1f5f9;
+        }
+        .table-box h3 {
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 70px;
+            }
+            .sidebar-brand h2, .sidebar-brand p, .menu-item span {
+                display: none;
+            }
+            .menu-item {
+                justify-content: center;
+                padding: 14px;
+            }
+            .admin-content {
+                margin-left: 70px;
+            }
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .col-md-3 {
+            flex: 0 0 calc(25% - 20px);
+        }
+        .col-md-6 {
+            flex: 0 0 calc(50% - 20px);
+        }
+        @media (max-width: 768px) {
+            .col-md-3, .col-md-6 {
+                flex: 0 0 100%;
+            }
+        }
+        .mt-4 { margin-top: 20px; }
+        .mb-4 { margin-bottom: 20px; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="sidebar-brand">
+                <h2><i class="fa-solid fa-crown"></i> Maybelline</h2>
+                <p>Admin Panel</p>
+            </div>
+            <div class="sidebar-menu">
+                <a href="/dashboard-admin/" class="menu-item {% if 'dashboard' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/dashboard-admin/products/" class="menu-item {% if 'products' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Kelola Produk</span>
+                </a>
+                <a href="/dashboard-admin/categories/" class="menu-item {% if 'categories' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Kelola Kategori</span>
+                </a>
+                <a href="/dashboard-admin/users/" class="menu-item {% if 'users' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Kelola User</span>
+                </a>
+                <a href="/dashboard-admin/orders/" class="menu-item {% if 'orders' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>Kelola Pesanan</span>
+                </a>
+                <a href="/dashboard-admin/favorites/" class="menu-item {% if 'favorites' in request.path %}active{% endif %}">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Kelola Favorit</span>
+                </a>
+                <a href="/dashboard-admin/reports/" class="menu-item {% if 'reports' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-chart-bar"></i>
+                    <span>Laporan Penjualan</span>
+                </a>
+                <a href="/logout/" class="menu-item">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+                <a href="/" class="menu-item back-store">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Menuju Toko</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <div class="header-title">
+                    <h1>{% block page_title %}Dashboard Admin{% endblock %}</h1>
+                </div>
+                <div class="header-user">
+                    <div class="user-info">
+                        <div class="user-name">{{ request.user.username }}</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                    <div class="user-avatar">
+                        {{ request.user.username|slice:":1"|upper }}
+                    </div>
+                </div>
+            </div>
+            <div class="content-box">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div style="padding: 12px; border-radius: 8px; margin-bottom: 16px; background: {% if message.tags == 'success' %}#E8F5E9; color: #2E7D32;{% elif message.tags == 'error' %}#FFEBEE; color: #C62828;{% else %}#FFF3E0; color: #E65100;{% endif %}">
+                            <i class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

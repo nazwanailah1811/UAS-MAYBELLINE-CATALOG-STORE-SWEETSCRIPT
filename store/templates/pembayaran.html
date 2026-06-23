@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembayaran - Maybelline</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --pink: #FF2D8A;
+    --pink-light: #FF6FB1;
+    --pink-pale: #FFE8F3;
+    --pink-bg: #FFF4F9;
+    --dark: #1A0A12;
+    --gray: #7B6B74;
+    --white: #FFFFFF;
+    --success: #10b981;
+    --warning: #F59E0B;
+    --blue: #3B82F6;
+    --radius: 20px;
+    --shadow: 0 8px 30px rgba(255,45,138,0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--pink-bg);
+    color: var(--dark);
+    min-height: 100vh;
+    padding-bottom: 30px;
+}
+
+.header {
+    background: white;
+    padding: 18px 22px;
+    box-shadow: 0 2px 12px rgba(255,45,138,0.07);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--pink-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.back-btn:hover {
+    background: var(--pink);
+    color: white;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 700;
+    flex: 1;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Payment Card */
+.payment-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.payment-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--pink-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.payment-icon i {
+    font-size: 40px;
+    color: var(--pink);
+}
+
+.payment-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.payment-subtitle {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 24px;
+}
+
+/* QR Code */
+.qr-container {
+    background: white;
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid var(--pink-pale);
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.qr-code {
+    width: 200px;
+    height: 200px;
+    display: block;
+}
+
+/* Bank Info */
+.bank-info {
+    background: var(--pink-bg);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.bank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.bank-row:last-child {
+    border-bottom: none;
+}
+
+.bank-label {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.bank-value {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.copy-btn {
+    background: var(--pink-pale);
+    border: none;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--pink);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.copy-btn:hover {
+    background: var(--pink);
+    color: white;
+}
+
+/* COD Info */
+.cod-info {
+    background: var(--pink-bg);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.cod-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cod-step:last-child {
+    margin-bottom: 0;
+}
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    background: var(--pink);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-text {
+    font-size: 13px;
+    color: var(--dark);
+    line-height: 1.5;
+}
+
+.step-text strong {
+    color: var(--pink);
+}
+
+/* Order Info */
+.order-info {
+    background: var(--pink-bg);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.order-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.order-row:last-child {
+    margin-bottom: 0;
+}
+
+.order-label {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.order-value {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.total-amount {
+    color: var(--pink);
+    font-size: 18px;
+}
+
+/* Timer */
+.timer-box {
+    background: #FFF3E0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.timer-box i {
+    color: var(--warning);
+    margin-right: 8px;
+}
+
+.timer-text {
+    font-size: 13px;
+    color: #E65100;
+    font-weight: 600;
+}
+
+.timer-countdown {
+    font-size: 18px;
+    font-weight: 700;
+    color: #E65100;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 12px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--pink-light));
+    color: white;
+    box-shadow: 0 4px 15px rgba(255,45,138,0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,45,138,0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1.5px solid var(--pink-pale);
+    color: var(--gray);
+}
+
+.btn-secondary:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+}
+
+.btn-cod {
+    background: linear-gradient(135deg, #00C853, #00A8C5);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,200,83,0.3);
+}
+
+.btn-cod:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,200,83,0.4);
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--dark);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 1100;
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* COD Badge */
+.cod-badge {
+    display: inline-block;
+    background: #E8F5E9;
+    color: #00C853;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 16px;
+    }
+    .payment-card {
+        padding: 20px;
+    }
+    .qr-code {
+        width: 160px;
+        height: 160px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/checkout/" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <div class="page-title">Pembayaran</div>
+    <div style="width: 40px;"></div>
+</div>
+
+<div class="container" id="paymentContainer">
+    <!-- Content akan diisi oleh JavaScript -->
+</div>
+
+<div class="toast" id="toast">✓ Berhasil disalin!</div>
+
+<script>
+// Data dari Django
+const method = "{{ method|default:'gopay' }}";
+const orderId = "{{ order_id|default:'MBL000000' }}";
+const total = parseInt("{{ total_pembayaran|default:'0' }}") || 0;
+const namaProduk = "{{ nama_produk|default:'Produk Maybelline' }}";
+
+let countdownTimer;
+let timeLeft = 15 * 60; // 15 menit
+
+function formatRupiah(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+}
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function startTimer() {
+    const timerElement = document.getElementById('countdownTimer');
+    if (!timerElement) return;
+    
+    if (countdownTimer) clearInterval(countdownTimer);
+    
+    countdownTimer = setInterval(function() {
+        if (timeLeft <= 0) {
+            clearInterval(countdownTimer);
+            timerElement.textContent = '00:00';
+            timerElement.style.color = '#FF0000';
+            showToast('⏰ Waktu pembayaran habis! Silakan pesan ulang.', true);
+            return;
+        }
+        timeLeft--;
+        timerElement.textContent = formatTime(timeLeft);
+    }, 1000);
+}
+
+function showToast(message, isError = false) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.background = isError ? '#D32F2F' : '#1A0A12';
+    toast.classList.add('show');
+    setTimeout(function() {
+        toast.classList.remove('show');
+    }, 3000);
+}
+
+function copyToClipboard(text, fieldName) {
+    navigator.clipboard.writeText(text).then(function() {
+        showToast('✅ ' + fieldName + ' berhasil disalin!');
+    }).catch(function() {
+        // Fallback untuk browser yang tidak support clipboard
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        textArea.remove();
+        showToast('✅ ' + fieldName + ' berhasil disalin!');
+    });
+}
+
+function bayarSelesai() {
+    // Simpan ke sessionStorage bahwa pesanan sudah dibuat
+    sessionStorage.setItem('paymentCompleted', 'true');
+    sessionStorage.removeItem('cart');
+    window.location.href = '/success/?method=' + method + '&total=' + total + '&order=' + orderId;
+}
+
+function batalPesanan() {
+    if (confirm('⚠️ Apakah Anda yakin ingin membatalkan pesanan ini?')) {
+        window.location.href = '/keranjang/';
+    }
+}
+
+// Render berdasarkan metode pembayaran
+function renderPaymentPage() {
+    const container = document.getElementById('paymentContainer');
+    
+    // === COD (Bayar di Tempat) ===
+    if (method === 'cod') {
+        container.innerHTML = `
+            <div class="payment-card">
+                <div class="payment-icon" style="background: #E8F5E9;">
+                    <i class="fa-solid fa-truck-fast" style="color: #00C853;"></i>
+                </div>
+                <div class="payment-title">COD (Bayar di Tempat)</div>
+                <div class="payment-subtitle">Bayar ketika pesanan tiba di tujuan</div>
+                
+                <span class="cod-badge"><i class="fa-solid fa-check-circle"></i> Bebas Ongkir</span>
+
+                <div class="cod-info" style="margin-top: 16px;">
+                    <div class="cod-step">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Pesanan akan diproses dan dikirim ke alamat Anda</div>
+                    </div>
+                    <div class="cod-step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Kurir akan mengantarkan pesanan ke alamat tujuan</div>
+                    </div>
+                    <div class="cod-step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Bayar sejumlah <strong>${formatRupiah(total)}</strong> langsung kepada kurir</div>
+                    </div>
+                </div>
+
+                <div class="order-info">
+                    <div class="order-row">
+                        <span class="order-label">Kode Order</span>
+                        <span class="order-value">${orderId}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Produk</span>
+                        <span class="order-value">${namaProduk}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Total Pembayaran</span>
+                        <span class="order-value total-amount">${formatRupiah(total)}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Status</span>
+                        <span class="order-value" style="color: var(--warning);">⏳ Menunggu Konfirmasi</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-cod" onclick="bayarSelesai()">
+                    <i class="fa-solid fa-check-circle"></i> Konfirmasi Pesanan
+                </button>
+                <button class="btn btn-secondary" onclick="batalPesanan()">
+                    <i class="fa-solid fa-times"></i> Batal Pesanan
+                </button>
+            </div>
+        `;
+    }
+    
+    // === Bank Transfer ===
+    else if (method === 'bank') {
+        container.innerHTML = `
+            <div class="payment-card">
+                <div class="payment-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div class="payment-title">Bank Transfer</div>
+                <div class="payment-subtitle">Transfer ke rekening berikut</div>
+
+                <div class="bank-info">
+                    <div class="bank-row">
+                        <span class="bank-label">Bank Mandiri</span>
+                        <span class="bank-value">900-00-1234567-8</span>
+                        <button class="copy-btn" onclick="copyToClipboard('900-00-1234567-8', 'No. Rekening')"><i class="fa-regular fa-copy"></i> Salin</button>
+                    </div>
+                    <div class="bank-row">
+                        <span class="bank-label">Atas Nama</span>
+                        <span class="bank-value">PT Maybelline Indonesia</span>
+                        <button class="copy-btn" onclick="copyToClipboard('PT Maybelline Indonesia', 'Nama Penerima')"><i class="fa-regular fa-copy"></i> Salin</button>
+                    </div>
+                    <div class="bank-row">
+                        <span class="bank-label">Total Transfer</span>
+                        <span class="bank-value total-amount">${formatRupiah(total)}</span>
+                        <button class="copy-btn" onclick="copyToClipboard('${total}', 'Jumlah Transfer')"><i class="fa-regular fa-copy"></i> Salin</button>
+                    </div>
+                </div>
+
+                <div class="bank-info" style="margin-top: 12px;">
+                    <div class="bank-row">
+                        <span class="bank-label">Bank BCA</span>
+                        <span class="bank-value">123 456 7890</span>
+                        <button class="copy-btn" onclick="copyToClipboard('1234567890', 'No. Rekening BCA')"><i class="fa-regular fa-copy"></i> Salin</button>
+                    </div>
+                    <div class="bank-row">
+                        <span class="bank-label">Atas Nama</span>
+                        <span class="bank-value">PT Maybelline Indonesia</span>
+                    </div>
+                </div>
+
+                <div class="timer-box">
+                    <i class="fa-regular fa-clock"></i>
+                    <span class="timer-text">Selesaikan transfer sebelum</span>
+                    <div class="timer-countdown" id="countdownTimer">15:00</div>
+                </div>
+
+                <div class="order-info">
+                    <div class="order-row">
+                        <span class="order-label">Kode Order</span>
+                        <span class="order-value">${orderId}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Total Pembayaran</span>
+                        <span class="order-value total-amount">${formatRupiah(total)}</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="bayarSelesai()">
+                    <i class="fa-solid fa-check-circle"></i> Saya Sudah Transfer
+                </button>
+                <button class="btn btn-secondary" onclick="batalPesanan()">
+                    <i class="fa-solid fa-times"></i> Batal Pesanan
+                </button>
+            </div>
+        `;
+        startTimer();
+    }
+    
+    // === QRIS / E-Wallet ===
+    else if (method === 'qris' || method === 'gopay' || method === 'ovo' || method === 'dana') {
+        let methodName = '';
+        let methodIcon = '';
+        let methodColor = '';
+        let methodBg = '';
+        
+        if (method === 'gopay') {
+            methodName = 'GoPay';
+            methodIcon = 'fa-wallet';
+            methodColor = '#00AA6C';
+            methodBg = '#E8F5E9';
+        } else if (method === 'ovo') {
+            methodName = 'OVO';
+            methodIcon = 'fa-mobile-screen';
+            methodColor = '#5225A3';
+            methodBg = '#EDE7F6';
+        } else if (method === 'dana') {
+            methodName = 'DANA';
+            methodIcon = 'fa-money-bill-wave';
+            methodColor = '#2A7BE4';
+            methodBg = '#E3F2FD';
+        } else {
+            methodName = 'QRIS';
+            methodIcon = 'fa-qrcode';
+            methodColor = '#FF2D8A';
+            methodBg = '#FFE8F3';
+        }
+        
+        container.innerHTML = `
+            <div class="payment-card">
+                <div class="payment-icon" style="background: ${methodBg};">
+                    <i class="fa-solid ${methodIcon}" style="color: ${methodColor};"></i>
+                </div>
+                <div class="payment-title">${methodName}</div>
+                <div class="payment-subtitle">Scan QR Code untuk menyelesaikan pembayaran</div>
+
+                <div class="qr-container">
+                    <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MAYBELLINE-${orderId}-${total}" alt="QR Code" onerror="this.src='https://via.placeholder.com/200x200/FFE8F3/FF2D8A?text=QR+Code'">
+                </div>
+
+                <div class="timer-box">
+                    <i class="fa-regular fa-clock"></i>
+                    <span class="timer-text">Selesaikan pembayaran sebelum</span>
+                    <div class="timer-countdown" id="countdownTimer">15:00</div>
+                </div>
+
+                <div class="order-info">
+                    <div class="order-row">
+                        <span class="order-label">Kode Order</span>
+                        <span class="order-value">${orderId}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Total Pembayaran</span>
+                        <span class="order-value total-amount">${formatRupiah(total)}</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="bayarSelesai()">
+                    <i class="fa-solid fa-check-circle"></i> Saya Sudah Bayar
+                </button>
+                <button class="btn btn-secondary" onclick="batalPesanan()">
+                    <i class="fa-solid fa-times"></i> Batal Pesanan
+                </button>
+            </div>
+        `;
+        startTimer();
+    }
+    
+    // === Default (GoPay) ===
+    else {
+        container.innerHTML = `
+            <div class="payment-card">
+                <div class="payment-icon" style="background: #E8F5E9;">
+                    <i class="fa-solid fa-wallet" style="color: #00AA6C;"></i>
+                </div>
+                <div class="payment-title">GoPay</div>
+                <div class="payment-subtitle">Scan QR Code untuk menyelesaikan pembayaran</div>
+
+                <div class="qr-container">
+                    <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MAYBELLINE-${orderId}-${total}" alt="QR Code" onerror="this.src='https://via.placeholder.com/200x200/FFE8F3/FF2D8A?text=QR+Code'">
+                </div>
+
+                <div class="timer-box">
+                    <i class="fa-regular fa-clock"></i>
+                    <span class="timer-text">Selesaikan pembayaran sebelum</span>
+                    <div class="timer-countdown" id="countdownTimer">15:00</div>
+                </div>
+
+                <div class="order-info">
+                    <div class="order-row">
+                        <span class="order-label">Kode Order</span>
+                        <span class="order-value">${orderId}</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Total Pembayaran</span>
+                        <span class="order-value total-amount">${formatRupiah(total)}</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="bayarSelesai()">
+                    <i class="fa-solid fa-check-circle"></i> Saya Sudah Bayar
+                </button>
+                <button class="btn btn-secondary" onclick="batalPesanan()">
+                    <i class="fa-solid fa-times"></i> Batal Pesanan
+                </button>
+            </div>
+        `;
+        startTimer();
+    }
+}
+
+// Render halaman
+renderPaymentPage();
+</script>
+</body>
+</html>

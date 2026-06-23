@@ -1,0 +1,716 @@
+{% extends 'base_customer.html' %}
+{% load static %}
+
+{% block title %}Pengaturan - Maybelline{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px 22px;
+        padding-bottom: 100px;
+    }
+    
+    /* HEADER DENGAN WARNA PINK */
+    .settings-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .settings-header h1 {
+        font-size: 26px;
+        font-weight: 800;
+        color: #FF2D8A;  /* Pink terang */
+        margin-bottom: 8px;
+    }
+    .settings-header p {
+        font-size: 14px;
+        color: #FF6FB1;  /* Pink muda */
+    }
+    
+    .settings-group {
+        background: white;
+        border-radius: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+    .group-title {
+        padding: 16px 20px 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #FF2D8A;
+        background: #FFF4F9;
+    }
+    
+    .setting-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid #F0E6EC;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: white;
+    }
+    .setting-item:last-child {
+        border-bottom: none;
+    }
+    .setting-item:hover {
+        background: #FFF4F9;
+    }
+    .setting-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .setting-icon {
+        width: 44px;
+        height: 44px;
+        background: #FFE8F3;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .setting-icon i {
+        font-size: 18px;
+        color: #FF2D8A;
+    }
+    .setting-info h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1A0A12;
+        margin-bottom: 2px;
+    }
+    .setting-info p {
+        font-size: 11px;
+        color: #7B6B74;
+    }
+    .setting-value {
+        font-size: 13px;
+        color: #7B6B74;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .setting-value i {
+        font-size: 12px;
+    }
+    
+    .toggle-switch {
+        width: 48px;
+        height: 26px;
+        background: #ddd;
+        border-radius: 30px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .toggle-switch.active {
+        background: #FF2D8A;
+    }
+    .toggle-switch::before {
+        content: '';
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        background: white;
+        border-radius: 50%;
+        top: 2px;
+        left: 3px;
+        transition: all 0.3s;
+    }
+    .toggle-switch.active::before {
+        left: 23px;
+    }
+    
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+    }
+    .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    .modal-content {
+        background: white;
+        width: 90%;
+        max-width: 450px;
+        border-radius: 24px;
+        transform: scale(0.9);
+        transition: transform 0.3s;
+        overflow: hidden;
+    }
+    .modal-overlay.show .modal-content {
+        transform: scale(1);
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        color: white;
+    }
+    .modal-header h3 {
+        font-size: 18px;
+        font-weight: 700;
+    }
+    .close-modal {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: white;
+    }
+    .modal-body {
+        padding: 24px;
+    }
+    .modal-footer {
+        display: flex;
+        gap: 12px;
+        padding: 16px 24px 24px;
+    }
+    .modal-btn {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        border: none;
+        font-size: 14px;
+    }
+    .modal-btn-cancel {
+        background: #F0E6EC;
+        color: #1A0A12;
+    }
+    .modal-btn-confirm {
+        background: #FF2D8A;
+        color: white;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1A0A12;
+        margin-bottom: 6px;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid #EDD8E5;
+        border-radius: 12px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+    }
+    .form-group input:focus {
+        outline: none;
+        border-color: #FF2D8A;
+    }
+    
+    .language-option {
+        padding: 12px 0;
+        border-bottom: 1px solid #F0E6EC;
+    }
+    .language-option:last-child {
+        border-bottom: none;
+    }
+    .language-option label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+    .language-option input {
+        accent-color: #FF2D8A;
+        width: 18px;
+        height: 18px;
+    }
+    
+    .rating-stars {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .rating-stars i {
+        font-size: 40px;
+        cursor: pointer;
+        color: #ddd;
+        transition: all 0.2s;
+    }
+    .rating-stars i:hover {
+        transform: scale(1.1);
+    }
+    .rating-stars i.active {
+        color: #FFB800;
+    }
+    
+    .toast-message {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1A0A12;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-container">
+    <!-- HEADER DENGAN WARNA PINK -->
+    <div class="settings-header">
+        <h1>Pengaturan</h1>
+        <p>✨ Atur preferensi aplikasi sesuai keinginanmu ✨</p>
+    </div>
+    
+    <!-- AKUN SECTION -->
+    <div class="settings-group">
+        <div class="group-title">AKUN</div>
+        <div class="setting-item" id="btnChangePassword">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-solid fa-lock"></i></div>
+                <div class="setting-info">
+                    <h4>Ubah Password</h4>
+                    <p>Perbarui kata sandi akun</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+        <div class="setting-item" id="btnChangeEmail">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-regular fa-envelope"></i></div>
+                <div class="setting-info">
+                    <h4>Ubah Email</h4>
+                    <p>Ganti alamat email</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+        <div class="setting-item" id="btnDeleteAccount">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-solid fa-trash-can"></i></div>
+                <div class="setting-info">
+                    <h4>Hapus Akun</h4>
+                    <p>Hapus akun secara permanen</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+    </div>
+    
+    <!-- NOTIFIKASI SECTION -->
+    <div class="settings-group">
+        <div class="group-title">NOTIFIKASI</div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-regular fa-bell"></i></div>
+                <div class="setting-info">
+                    <h4>Notifikasi Push</h4>
+                    <p>Terima notifikasi promo & update</p>
+                </div>
+            </div>
+            <div class="toggle-switch" id="pushNotifToggle"></div>
+        </div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-regular fa-envelope"></i></div>
+                <div class="setting-info">
+                    <h4>Email Promo</h4>
+                    <p>Terima newsletter & penawaran menarik</p>
+                </div>
+            </div>
+            <div class="toggle-switch" id="emailPromoToggle"></div>
+        </div>
+    </div>
+    
+    <!-- TAMPILAN SECTION -->
+    <div class="settings-group">
+        <div class="group-title">TAMPILAN</div>
+        <div class="setting-item">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-regular fa-moon"></i></div>
+                <div class="setting-info">
+                    <h4>Mode Gelap</h4>
+                    <p>Ubah tema tampilan aplikasi</p>
+                </div>
+            </div>
+            <div class="toggle-switch" id="darkModeToggle"></div>
+        </div>
+        <div class="setting-item" id="btnLanguage">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-solid fa-language"></i></div>
+                <div class="setting-info">
+                    <h4>Bahasa</h4>
+                    <p>Pilih bahasa aplikasi</p>
+                </div>
+            </div>
+            <div class="setting-value">
+                <span id="currentLanguage">Indonesia</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PRIVASI & KEAMANAN SECTION -->
+    <div class="settings-group">
+        <div class="group-title">PRIVASI & KEAMANAN</div>
+        <div class="setting-item" id="btnPrivacyPolicy">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <div class="setting-info">
+                    <h4>Kebijakan Privasi</h4>
+                    <p>Baca kebijakan privasi</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+        <div class="setting-item" id="btnTermsOfService">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="setting-info">
+                    <h4>Syarat & Ketentuan</h4>
+                    <p>Baca syarat dan ketentuan</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+        <div class="setting-item" id="btnDataManagement">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-solid fa-database"></i></div>
+                <div class="setting-info">
+                    <h4>Kelola Data</h4>
+                    <p>Hapus data aktivitas</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+    </div>
+    
+    <!-- TENTANG APLIKASI SECTION -->
+    <div class="settings-group">
+        <div class="group-title">TENTANG APLIKASI</div>
+        <div class="setting-item" id="btnAboutApp">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-solid fa-circle-info"></i></div>
+                <div class="setting-info">
+                    <h4>Informasi Aplikasi</h4>
+                    <p>Versi 2.0.0</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+        <div class="setting-item" id="btnRateApp">
+            <div class="setting-left">
+                <div class="setting-icon"><i class="fa-regular fa-star"></i></div>
+                <div class="setting-info">
+                    <h4>Rate Aplikasi</h4>
+                    <p>Beri rating & ulasan</p>
+                </div>
+            </div>
+            <div class="setting-value"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Konfirmasi</h3>
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter">
+            <button class="modal-btn modal-btn-cancel" onclick="closeModal()">Batal</button>
+            <button class="modal-btn modal-btn-confirm" id="modalConfirmBtn" onclick="confirmModalAction()">Ya, Lanjutkan</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-message" id="toastMessage">✓ Pengaturan berhasil disimpan!</div>
+
+<script>
+// Variabel global
+var currentModalCallback = null;
+
+// Load settings
+function loadSettings() {
+    var pushNotif = localStorage.getItem('pushNotif') === 'true';
+    var emailPromo = localStorage.getItem('emailPromo') === 'true';
+    var darkMode = localStorage.getItem('darkMode') === 'true';
+    var language = localStorage.getItem('language') || 'Indonesia';
+    
+    var pushToggle = document.getElementById('pushNotifToggle');
+    var emailToggle = document.getElementById('emailPromoToggle');
+    var darkToggle = document.getElementById('darkModeToggle');
+    var langSpan = document.getElementById('currentLanguage');
+    
+    if(pushToggle) {
+        if(pushNotif) pushToggle.classList.add('active');
+        else pushToggle.classList.remove('active');
+    }
+    if(emailToggle) {
+        if(emailPromo) emailToggle.classList.add('active');
+        else emailToggle.classList.remove('active');
+    }
+    if(darkToggle) {
+        if(darkMode) darkToggle.classList.add('active');
+        else darkToggle.classList.remove('active');
+    }
+    if(langSpan) langSpan.innerText = language;
+    
+    if(darkMode) {
+        document.body.style.background = '#1a1a2e';
+        document.querySelectorAll('.settings-group').forEach(function(el) { el.style.background = '#252540'; });
+        document.querySelectorAll('.setting-item').forEach(function(el) { el.style.background = '#252540'; });
+        document.querySelectorAll('.setting-info h4').forEach(function(el) { el.style.color = '#e0e0e0'; });
+    }
+}
+
+// Toggle functions
+function togglePushNotif() {
+    var toggle = document.getElementById('pushNotifToggle');
+    toggle.classList.toggle('active');
+    localStorage.setItem('pushNotif', toggle.classList.contains('active'));
+    showToast(toggle.classList.contains('active') ? 'Notifikasi push diaktifkan' : 'Notifikasi push dinonaktifkan');
+}
+
+function toggleEmailPromo() {
+    var toggle = document.getElementById('emailPromoToggle');
+    toggle.classList.toggle('active');
+    localStorage.setItem('emailPromo', toggle.classList.contains('active'));
+    showToast(toggle.classList.contains('active') ? 'Email promo diaktifkan' : 'Email promo dinonaktifkan');
+}
+
+function toggleDarkMode() {
+    var toggle = document.getElementById('darkModeToggle');
+    toggle.classList.toggle('active');
+    localStorage.setItem('darkMode', toggle.classList.contains('active'));
+    
+    if(toggle.classList.contains('active')) {
+        document.body.style.background = '#1a1a2e';
+        document.querySelectorAll('.settings-group').forEach(function(el) { el.style.background = '#252540'; });
+        document.querySelectorAll('.setting-item').forEach(function(el) { el.style.background = '#252540'; });
+        document.querySelectorAll('.setting-info h4').forEach(function(el) { el.style.color = '#e0e0e0'; });
+        showToast('Mode gelap diaktifkan');
+    } else {
+        document.body.style.background = '';
+        document.querySelectorAll('.settings-group').forEach(function(el) { el.style.background = ''; });
+        document.querySelectorAll('.setting-item').forEach(function(el) { el.style.background = ''; });
+        document.querySelectorAll('.setting-info h4').forEach(function(el) { el.style.color = ''; });
+        showToast('Mode terang diaktifkan');
+    }
+}
+
+// Modal functions
+function openModal(title, bodyHtml, confirmCallback) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalBody').innerHTML = bodyHtml;
+    currentModalCallback = confirmCallback;
+    document.getElementById('modalOverlay').classList.add('show');
+    
+    if(!confirmCallback) {
+        document.getElementById('modalConfirmBtn').style.display = 'none';
+        document.querySelector('.modal-btn-cancel').innerText = 'Tutup';
+    } else {
+        document.getElementById('modalConfirmBtn').style.display = 'block';
+        document.querySelector('.modal-btn-cancel').innerText = 'Batal';
+    }
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+    currentModalCallback = null;
+}
+
+function confirmModalAction() {
+    if(currentModalCallback) currentModalCallback();
+    closeModal();
+}
+
+function showToast(message) {
+    var toast = document.getElementById('toastMessage');
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    setTimeout(function() { toast.style.opacity = '0'; }, 2500);
+}
+
+// ==================== FITUR ====================
+function openChangePassword() {
+    var html = '<div class="form-group"><label>Password Lama</label><input type="password" id="oldPassword" placeholder="Masukkan password lama"></div>' +
+               '<div class="form-group"><label>Password Baru</label><input type="password" id="newPassword" placeholder="Masukkan password baru (min 6 karakter)"></div>' +
+               '<div class="form-group"><label>Konfirmasi Password Baru</label><input type="password" id="confirmPassword" placeholder="Konfirmasi password baru"></div>';
+    openModal('Ubah Password', html, function() {
+        var oldPass = document.getElementById('oldPassword').value;
+        var newPass = document.getElementById('newPassword').value;
+        var confirmPass = document.getElementById('confirmPassword').value;
+        if(!oldPass || !newPass || !confirmPass) { showToast('Semua field harus diisi!'); return; }
+        if(newPass !== confirmPass) { showToast('Password baru tidak cocok!'); return; }
+        if(newPass.length < 6) { showToast('Password minimal 6 karakter!'); return; }
+        showToast('Password berhasil diubah!');
+    });
+}
+
+function openChangeEmail() {
+    var html = '<div class="form-group"><label>Email Baru</label><input type="email" id="newEmail" placeholder="Masukkan email baru"></div>' +
+               '<div class="form-group"><label>Konfirmasi Email</label><input type="email" id="confirmEmail" placeholder="Konfirmasi email baru"></div>';
+    openModal('Ubah Email', html, function() {
+        var newEmail = document.getElementById('newEmail').value;
+        var confirmEmail = document.getElementById('confirmEmail').value;
+        if(!newEmail || !confirmEmail) { showToast('Email harus diisi!'); return; }
+        if(newEmail !== confirmEmail) { showToast('Email tidak cocok!'); return; }
+        if(!newEmail.includes('@')) { showToast('Email tidak valid!'); return; }
+        showToast('Email berhasil diubah menjadi ' + newEmail);
+    });
+}
+
+function openDeleteAccount() {
+    var html = '<p style="color: #dc2626; margin-bottom: 16px;">⚠️ Peringatan: Akun yang dihapus tidak dapat dikembalikan.</p>' +
+               '<p>Ketik "HAPUS" untuk konfirmasi:</p>' +
+               '<input type="text" id="confirmDelete" placeholder="Ketik HAPUS" style="width:100%; padding:12px; border:1px solid #EDD8E5; border-radius:12px; margin-top:12px;">';
+    openModal('Hapus Akun', html, function() {
+        if(document.getElementById('confirmDelete').value === 'HAPUS') {
+            showToast('Akun akan dihapus dalam 7 hari');
+            setTimeout(function() { window.location.href = '/logout/'; }, 2000);
+        } else { showToast('Ketik "HAPUS" untuk konfirmasi'); }
+    });
+}
+
+function openLanguageModal() {
+    var currentLang = localStorage.getItem('language') || 'Indonesia';
+    var html = '<div class="language-option"><label><input type="radio" name="language" value="Indonesia" ' + (currentLang === 'Indonesia' ? 'checked' : '') + '> <span>🇮🇩 Indonesia</span></label></div>' +
+               '<div class="language-option"><label><input type="radio" name="language" value="English" ' + (currentLang === 'English' ? 'checked' : '') + '> <span>🇬🇧 English</span></label></div>';
+    openModal('Pilih Bahasa', html, function() {
+        var selected = document.querySelector('input[name="language"]:checked');
+        if(selected) {
+            localStorage.setItem('language', selected.value);
+            document.getElementById('currentLanguage').innerText = selected.value;
+            showToast('Bahasa diubah menjadi ' + selected.value);
+        }
+    });
+}
+
+function openPrivacyPolicy() {
+    var html = '<div style="max-height: 300px; overflow-y: auto;"><h4>Kebijakan Privasi Maybelline</h4><p style="margin-top: 10px;">Kami menghargai privasi Anda. Informasi pribadi Anda akan kami jaga kerahasiaannya.</p><p>Data yang kami kumpulkan: Nama, Email, Alamat, Nomor Telepon, Riwayat Transaksi.</p><p>Terakhir diperbarui: 15 Juni 2024</p></div>';
+    openModal('Kebijakan Privasi', html, null);
+}
+
+function openTermsOfService() {
+    var html = '<div style="max-height: 300px; overflow-y: auto;"><h4>Syarat & Ketentuan Maybelline</h4><p>1. Produk 100% original</p><p>2. Pengembalian maksimal 7 hari</p><p>3. COD tersedia di area tertentu</p><p>4. Poin reward berlaku 1 tahun</p></div>';
+    openModal('Syarat & Ketentuan', html, null);
+}
+
+function openDataManagement() {
+    var html = '<p>Hapus semua data aktivitas belanja Anda? Data yang dihapus tidak dapat dikembalikan.</p><p><input type="checkbox" id="confirmDataDelete"> Saya mengerti dan setuju</p>';
+    openModal('Kelola Data', html, function() {
+        if(document.getElementById('confirmDataDelete').checked) showToast('Data aktivitas berhasil dihapus');
+        else showToast('Silakan centang kotak konfirmasi');
+    });
+}
+
+function openAboutApp() {
+    var html = '<div style="text-align: center;"><i class="fa-solid fa-makeup" style="font-size: 48px; color: #FF2D8A; margin-bottom: 16px;"></i><h4>Maybelline Catalog Store</h4><p>Version 2.0.0</p><hr><p>© 2024 Maybelline New York</p></div>';
+    openModal('Informasi Aplikasi', html, null);
+}
+
+// RATE APP
+function openRateApp() {
+    var html = `
+        <div style="text-align: center;">
+            <div class="rating-stars" id="ratingStars">
+                <i class="fa-regular fa-star" data-rating="1"></i>
+                <i class="fa-regular fa-star" data-rating="2"></i>
+                <i class="fa-regular fa-star" data-rating="3"></i>
+                <i class="fa-regular fa-star" data-rating="4"></i>
+                <i class="fa-regular fa-star" data-rating="5"></i>
+            </div>
+            <p id="ratingText" style="margin-bottom: 16px; font-size: 13px; color: #7B6B74;">Klik bintang untuk memberi rating</p>
+            <textarea id="reviewText" placeholder="Tulis ulasan Anda (opsional)..." style="width: 100%; padding: 12px; border: 1px solid #EDD8E5; border-radius: 12px; resize: vertical; margin-bottom: 16px; font-family: inherit;" rows="3"></textarea>
+            <input type="hidden" id="selectedRating" value="0">
+            <button id="submitRatingBtn" style="width: 100%; background: linear-gradient(135deg, #FF2D8A, #FF6FB1); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s;">
+                <i class="fa-regular fa-paper-plane"></i> Kirim Rating
+            </button>
+        </div>
+    `;
+    openModal('Rate Aplikasi', html, null);
+    
+    setTimeout(function() {
+        var stars = document.querySelectorAll('#ratingStars i');
+        var submitBtn = document.getElementById('submitRatingBtn');
+        
+        stars.forEach(function(star) {
+            star.addEventListener('click', function() {
+                var rating = this.getAttribute('data-rating');
+                document.getElementById('selectedRating').value = rating;
+                stars.forEach(function(s, idx) {
+                    if(idx < rating) s.className = 'fa-solid fa-star active';
+                    else s.className = 'fa-regular fa-star';
+                });
+                var messages = ['', '⭐ Sangat Buruk', '⭐ Buruk', '⭐⭐⭐ Biasa', '⭐⭐⭐⭐ Baik', '⭐⭐⭐⭐⭐ Sangat Baik'];
+                document.getElementById('ratingText').innerHTML = messages[rating];
+                document.getElementById('ratingText').style.color = '#FF2D8A';
+            });
+        });
+        
+        if(submitBtn) {
+            submitBtn.addEventListener('click', function() {
+                var rating = document.getElementById('selectedRating').value;
+                var review = document.getElementById('reviewText').value;
+                if(rating == 0) { showToast('⭐ Silakan pilih rating terlebih dahulu!'); return; }
+                localStorage.setItem('userRating', rating);
+                localStorage.setItem('userReview', review);
+                var ratingText = rating == 1 ? 'Sangat Buruk' : rating == 2 ? 'Buruk' : rating == 3 ? 'Biasa' : rating == 4 ? 'Baik' : 'Sangat Baik';
+                showToast('⭐ Terima kasih! Rating ' + rating + ' bintang (' + ratingText + ')');
+                closeModal();
+            });
+        }
+    }, 100);
+}
+
+// ==================== EVENT LISTENERS ====================
+document.getElementById('btnChangePassword').addEventListener('click', openChangePassword);
+document.getElementById('btnChangeEmail').addEventListener('click', openChangeEmail);
+document.getElementById('btnDeleteAccount').addEventListener('click', openDeleteAccount);
+document.getElementById('btnLanguage').addEventListener('click', openLanguageModal);
+document.getElementById('btnPrivacyPolicy').addEventListener('click', openPrivacyPolicy);
+document.getElementById('btnTermsOfService').addEventListener('click', openTermsOfService);
+document.getElementById('btnDataManagement').addEventListener('click', openDataManagement);
+document.getElementById('btnAboutApp').addEventListener('click', openAboutApp);
+document.getElementById('btnRateApp').addEventListener('click', openRateApp);
+document.getElementById('pushNotifToggle').addEventListener('click', togglePushNotif);
+document.getElementById('emailPromoToggle').addEventListener('click', toggleEmailPromo);
+document.getElementById('darkModeToggle').addEventListener('click', toggleDarkMode);
+
+loadSettings();
+</script>
+{% endblock %}

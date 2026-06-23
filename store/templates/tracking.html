@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracking Pesanan --- Maybelline</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+  --pink:#FF2D8A; --pink-light:#FF6FB1; --pink-pale:#FFE8F3;
+  --pink-bg:#FFF4F9; --dark:#1A0A12; --gray:#7B6B74; --white:#FFFFFF;
+  --green:#00C853; --blue:#2962FF; --orange:#FF6D00;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{ 
+  font-family:'DM Sans',sans-serif; 
+  background:var(--pink-bg); 
+  color:var(--dark); 
+  min-height:100vh; 
+  padding-bottom:30px;
+}
+
+.header{
+  background:white; 
+  padding:18px 30px; 
+  box-shadow:0 2px 12px rgba(255,45,138,0.07);
+  display:flex; 
+  align-items:center; 
+  gap:16px;
+  position:sticky; 
+  top:0; 
+  z-index:50;
+}
+
+.back-btn{
+  width:40px; 
+  height:40px; 
+  border-radius:13px; 
+  background:var(--pink-bg);
+  display:flex; 
+  align-items:center; 
+  justify-content:center;
+  text-decoration:none; 
+  color:var(--dark); 
+  font-size:15px;
+  transition:all 0.2s;
+}
+
+.back-btn:hover{ background:var(--pink); color:white; }
+
+.page-title{ font-size:20px; font-weight:700; flex:1; }
+
+.container{
+  max-width:900px; 
+  margin:0 auto; 
+  padding:20px 30px;
+}
+
+/* ===== TRACKING CARD ===== */
+.tracking-card{
+  background:white; 
+  border-radius:24px; 
+  padding:30px; 
+  box-shadow:0 8px 30px rgba(255,45,138,0.10);
+  margin-bottom:20px;
+}
+
+/* ===== MAP DI ATAS (FULL WIDTH) ===== */
+.map-wrapper{
+  width:100%;
+  margin-bottom:24px;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(135deg, #e8f4f8 0%, #d0e8f5 50%, #b8dce8 100%);
+  position:relative;
+  height:220px;
+}
+
+.map-wrapper .pin{
+  position:absolute;
+  font-size:40px;
+  animation:bounce 2s infinite;
+}
+
+.map-wrapper .pin-start{
+  left:15%;
+  bottom:25%;
+  color:#2196F3;
+}
+
+.map-wrapper .pin-end{
+  right:15%;
+  bottom:25%;
+  color:var(--pink);
+}
+
+.map-wrapper .route-line{
+  position:absolute;
+  top:55%;
+  left:22%;
+  right:22%;
+  height:4px;
+  background:var(--pink);
+  opacity:0.3;
+  border-radius:4px;
+  transform:translateY(-50%);
+}
+
+.map-wrapper .route-line::after{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:0;
+  width:60%;
+  height:4px;
+  background:var(--pink);
+  border-radius:4px;
+  transform:translateY(-50%);
+  animation:routeProgress 3s ease-in-out infinite;
+}
+
+@keyframes routeProgress{
+  0%{ width:0; }
+  100%{ width:70%; }
+}
+
+.map-wrapper .map-label{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:12px;
+  color:var(--gray);
+  background:rgba(255,255,255,0.85);
+  padding:4px 16px;
+  border-radius:20px;
+  backdrop-filter:blur(4px);
+  font-weight:500;
+}
+
+.map-wrapper .map-label i{
+  margin:0 4px;
+}
+
+@keyframes bounce{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-12px); }
+}
+
+/* ===== TRACKING HEADER ===== */
+.tracking-header{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:2px solid var(--pink-pale);
+}
+
+.tracking-icon{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--pink), var(--pink-light));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:24px;
+  flex-shrink:0;
+}
+
+.tracking-info h3{
+  font-size:18px;
+  font-weight:700;
+  color:var(--dark);
+}
+
+.tracking-info p{
+  font-size:13px;
+  color:var(--gray);
+}
+
+/* ===== STATUS BADGE ===== */
+.status-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 20px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+.status-pending{ background:#FFF3E0; color:#FF9800; }
+.status-diproses{ background:#E3F2FD; color:#2196F3; }
+.status-dikirim{ background:#E8F5E9; color:#4CAF50; }
+.status-selesai{ background:#E8F5E9; color:#4CAF50; }
+.status-batal{ background:#FFEBEE; color:#dc2626; }
+
+/* ===== PROGRESS BAR ===== */
+.progress-container{
+  margin:20px 0 24px;
+  padding:0 8px;
+}
+
+.progress-steps{
+  display:flex;
+  justify-content:space-between;
+  position:relative;
+  margin-bottom:8px;
+}
+
+.progress-steps::before{
+  content:'';
+  position:absolute;
+  top:20px;
+  left:10%;
+  right:10%;
+  height:3px;
+  background:#EDD8E5;
+  z-index:0;
+}
+
+.progress-steps .step{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  z-index:1;
+  flex:1;
+}
+
+.step .circle{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#EDD8E5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:14px;
+  transition:all 0.5s;
+}
+
+.step.active .circle{
+  background:var(--pink);
+  box-shadow:0 0 0 6px rgba(255,45,138,0.15);
+}
+
+.step.done .circle{
+  background:var(--green);
+}
+
+.step .label{
+  font-size:10px;
+  color:var(--gray);
+  text-align:center;
+  font-weight:600;
+}
+
+.step.active .label{
+  color:var(--pink);
+}
+
+.step.done .label{
+  color:var(--green);
+}
+
+/* ===== ORDER DETAIL ===== */
+.order-detail{
+  background:var(--pink-bg);
+  border-radius:16px;
+  padding:16px 20px;
+  margin:16px 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px 20px;
+}
+
+.order-row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.order-row:last-child{
+  border-bottom:none;
+}
+
+.order-row.full{
+  grid-column:1 / -1;
+}
+
+.order-label{
+  font-size:13px;
+  color:var(--gray);
+}
+
+.order-value{
+  font-weight:600;
+  font-size:14px;
+  color:var(--dark);
+}
+
+.order-value .pink{
+  color:var(--pink);
+}
+
+/* ===== COURIER INFO ===== */
+.courier-box{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 20px;
+  background:var(--pink-bg);
+  border-radius:16px;
+  margin:16px 0;
+}
+
+.courier-avatar{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:linear-gradient(135deg, #4A90D9, #67B8F7);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:20px;
+  flex-shrink:0;
+}
+
+.courier-detail h4{
+  font-size:14px;
+  font-weight:700;
+  color:var(--dark);
+}
+
+.courier-detail p{
+  font-size:12px;
+  color:var(--gray);
+}
+
+/* ===== LIVE TIMER ===== */
+.live-timer{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 18px;
+  background:#FFF3E0;
+  border-radius:12px;
+  margin:16px 0;
+}
+
+.live-timer i{
+  color:#FF6D00;
+  font-size:18px;
+  animation:pulse 1.5s infinite;
+}
+
+.live-timer span{
+  font-size:14px;
+  font-weight:600;
+  color:#E65100;
+}
+
+.live-timer .eta-value{
+  font-size:18px;
+  font-weight:800;
+  color:#D84315;
+}
+
+@keyframes pulse{
+  0%,100%{ opacity:1; }
+  50%{ opacity:0.3; }
+}
+
+/* ===== BUTTONS ===== */
+.btn-group{
+  display:flex;
+  gap:12px;
+  margin-top:20px;
+}
+
+.btn-primary{
+  flex:1;
+  padding:14px;
+  background:linear-gradient(135deg, var(--pink), var(--pink-light));
+  color:white;
+  border:none;
+  border-radius:14px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-decoration:none;
+  text-align:center;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(255,45,138,0.3);
+}
+
+.btn-secondary{
+  flex:1;
+  padding:14px;
+  background:white;
+  color:var(--pink);
+  border:1.5px solid var(--pink);
+  border-radius:14px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-decoration:none;
+  text-align:center;
+}
+
+.btn-secondary:hover{
+  background:var(--pink-pale);
+}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;
+  bottom:100px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--dark);
+  color:white;
+  padding:12px 24px;
+  border-radius:50px;
+  font-size:14px;
+  font-weight:600;
+  z-index:1100;
+  opacity:0;
+  transition:all 0.3s;
+}
+
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:640px){
+  .container{padding:16px;}
+  .tracking-card{padding:18px;}
+  .step .circle{width:32px;height:32px;font-size:12px;}
+  .step .label{font-size:9px;}
+  .order-detail{grid-template-columns:1fr;}
+  .map-wrapper{height:160px;}
+  .map-wrapper .pin{font-size:30px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/pesanan/" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <div class="page-title">Lacak Pesanan</div>
+    <div style="width:40px;"></div>
+</div>
+
+<div class="container" id="trackingContainer">
+    <!-- Content akan diisi oleh JavaScript -->
+</div>
+
+<div class="toast" id="toast">📋 Nomor resi disalin!</div>
+
+<script>
+const orderData = {
+    id: "{{ order_id|default:'MBL12345' }}",
+    status: "{{ status|default:'Dikirim' }}",
+    product_name: "{{ product_name|default:'Maybelline Fit Me Bronzer' }}",
+    product_image: "{{ product_image|default:'https://via.placeholder.com/60' }}",
+    total_price: {{ total_price|default:184785 }},
+    order_date: "{{ order_date|default:'17 Juni 2026, 14:30' }}",
+    estimate: "{{ estimate|default:'15 Menit' }}",
+    courier: "{{ courier|default:'DHL Express' }}",
+    courier_plate: "{{ courier_plate|default:'B 5678 JKL' }}",
+    courier_name: "{{ courier_name|default:'Michael Anderson' }}",  // Nama orang luar
+    tracking_number: "{{ tracking_number|default:'DHL-2026-06-17-001' }}",
+    address: "{{ alamat|default:'Jl. Ir. H. Juanda No 15, Sidodadi, Samarinda' }}",
+    steps: [
+        { name: "Pesanan Dikonfirmasi", time: "17 Jun 2026, 14:30", done: true },
+        { name: "Sedang Dikemas", time: "17 Jun 2026, 14:45", done: true },
+        { name: "Sedang Dikirim", time: "17 Jun 2026, 15:00", done: true },
+        { name: "Pesanan Tiba", time: "Estimasi 15:20", done: false }
+    ]
+};
+
+function renderTracking() {
+    const container = document.getElementById('trackingContainer');
+    const order = orderData;
+
+    const statusMap = {
+        'Pending': { class: 'status-pending', icon: 'fa-clock', label: 'Menunggu Konfirmasi' },
+        'Diproses': { class: 'status-diproses', icon: 'fa-box', label: 'Sedang Diproses' },
+        'Dikirim': { class: 'status-dikirim', icon: 'fa-truck', label: 'Sedang Dikirim' },
+        'Selesai': { class: 'status-selesai', icon: 'fa-check-circle', label: 'Pesanan Selesai' },
+        'Batal': { class: 'status-batal', icon: 'fa-times-circle', label: 'Pesanan Batal' }
+    };
+
+    const statusInfo = statusMap[order.status] || statusMap['Pending'];
+
+    const totalSteps = order.steps.length;
+    let doneSteps = 0;
+    order.steps.forEach(function(step) {
+        if (step.done) doneSteps++;
+    });
+    const progressPercent = Math.round((doneSteps / totalSteps) * 100);
+
+    let html = '';
+
+    html += '<div class="tracking-card">';
+
+    // ===== MAP DI ATAS =====
+    html += `
+        <div class="map-wrapper">
+            <div class="pin pin-start">📍</div>
+            <div class="pin pin-end">🏠</div>
+            <div class="route-line"></div>
+            <div class="map-label">
+                <i class="fa-solid fa-store" style="color:#2196F3;"></i> 
+                Toko Maybelline 
+                <i class="fa-solid fa-arrow-right"></i> 
+                <i class="fa-solid fa-location-dot" style="color:var(--pink);"></i> 
+                Alamat Anda
+            </div>
+        </div>
+    `;
+
+    // ===== HEADER =====
+    html += `
+        <div class="tracking-header">
+            <div class="tracking-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div class="tracking-info">
+                <h3># ${order.id}</h3>
+                <p>${order.product_name}</p>
+            </div>
+        </div>
+    `;
+
+    // ===== STATUS BADGE =====
+    html += `
+        <div class="status-badge ${statusInfo.class}">
+            <i class="fa-solid ${statusInfo.icon}"></i>
+            ${statusInfo.label}
+        </div>
+    `;
+
+    // ===== LIVE TIMER =====
+    if (order.status === 'Dikirim') {
+        html += `
+            <div class="live-timer">
+                <i class="fa-solid fa-circle"></i>
+                <span>Estimasi Tiba: <strong class="eta-value">${order.estimate}</strong></span>
+            </div>
+        `;
+    }
+
+    // ===== PROGRESS STEPS =====
+    html += '<div class="progress-container">';
+    html += '<div class="progress-steps">';
+
+    order.steps.forEach(function(step, index) {
+        let stepClass = 'step';
+        if (step.done) stepClass += ' done';
+        if (index === doneSteps && !step.done) stepClass += ' active';
+
+        html += `<div class="${stepClass}">`;
+        html += '<div class="circle">';
+        if (step.done) {
+            html += '<i class="fa-solid fa-check"></i>';
+        } else if (index === doneSteps) {
+            html += '<i class="fa-solid fa-spinner fa-spin"></i>';
+        } else {
+            html += (index + 1);
+        }
+        html += '</div>';
+        html += `<div class="label">${step.name}</div>`;
+        html += '</div>';
+    });
+
+    html += '</div>';
+    html += `
+        <div style="height:4px; background:#EDD8E5; border-radius:4px; margin-top:8px; overflow:hidden;">
+            <div style="width:${progressPercent}%; height:100%; background:linear-gradient(90deg, var(--pink), var(--green)); border-radius:4px; transition:width 0.5s;"></div>
+        </div>
+    `;
+    html += '</div>';
+
+    // ===== ORDER DETAIL =====
+    html += `
+        <div class="order-detail">
+            <div class="order-row">
+                <span class="order-label">Nomor Pesanan</span>
+                <span class="order-value">${order.id}</span>
+            </div>
+            <div class="order-row">
+                <span class="order-label">Tanggal</span>
+                <span class="order-value">${order.order_date}</span>
+            </div>
+            <div class="order-row full">
+                <span class="order-label">Total</span>
+                <span class="order-value pink">${formatRupiah(order.total_price)}</span>
+            </div>
+            <div class="order-row full">
+                <span class="order-label">Alamat</span>
+                <span class="order-value" style="font-size:12px;">${order.address}</span>
+            </div>
+        </div>
+    `;
+
+    // ===== COURIER INFO =====
+    html += `
+        <div class="courier-box">
+            <div class="courier-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="courier-detail">
+                <h4>${order.courier_name}</h4>
+                <p>${order.courier} • ${order.courier_plate}</p>
+            </div>
+            <div style="margin-left:auto; text-align:right;">
+                <span style="font-size:12px; color:var(--gray);">📋 ${order.tracking_number}</span>
+            </div>
+        </div>
+    `;
+
+    // ===== BUTTONS =====
+    html += `
+        <div class="btn-group">
+            <button class="btn-secondary" onclick="copyResi()">
+                <i class="fa-regular fa-copy"></i> Salin Resi
+            </button>
+            <a href="/pesanan/" class="btn-primary">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+            </a>
+        </div>
+    `;
+
+    html += '</div>'; // end tracking-card
+
+    container.innerHTML = html;
+}
+
+function formatRupiah(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+}
+
+function copyResi() {
+    const resi = orderData.tracking_number;
+    navigator.clipboard.writeText(resi).then(function() {
+        showToast('📋 Nomor resi "' + resi + '" disalin!');
+    }).catch(function() {
+        const textArea = document.createElement('textarea');
+        textArea.value = resi;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        textArea.remove();
+        showToast('📋 Nomor resi "' + resi + '" disalin!');
+    });
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(function() {
+        toast.classList.remove('show');
+    }, 2500);
+}
+
+document.addEventListener('DOMContentLoaded', renderTracking);
+</script>
+
+</body>
+</html>

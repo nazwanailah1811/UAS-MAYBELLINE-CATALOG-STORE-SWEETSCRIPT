@@ -1,0 +1,51 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}Edit User - Admin{% endblock %}
+
+{% block page_title %}Edit User{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h3><i class="fa-solid fa-user-pen" style="color: #FF2D8A;"></i> Edit Informasi Pengguna</h3>
+    
+    <form method="POST" style="margin-top: 20px;">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Username</label>
+            <input type="text" name="username" value="{{ user_to_edit.username }}" required style="width: 100%; padding: 12px; border: 1px solid #EDD8E5; border-radius: 10px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Email</label>
+            <input type="email" name="email" value="{{ user_to_edit.email }}" required style="width: 100%; padding: 12px; border: 1px solid #EDD8E5; border-radius: 10px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Hak Akses</label>
+            <select name="is_staff" style="width: 100%; padding: 12px; border: 1px solid #EDD8E5; border-radius: 10px;">
+                <option value="false" {% if not user_to_edit.is_staff %}selected{% endif %}>Customer (Pengguna Biasa)</option>
+                <option value="true" {% if user_to_edit.is_staff %}selected{% endif %}>Admin (Staf Toko)</option>
+            </select>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Status Akun</label>
+            <select name="is_active" style="width: 100%; padding: 12px; border: 1px solid #EDD8E5; border-radius: 10px;">
+                <option value="true" {% if user_to_edit.is_active %}selected{% endif %}>Aktif</option>
+                <option value="false" {% if not user_to_edit.is_active %}selected{% endif %}>Nonaktif</option>
+            </select>
+        </div>
+        
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" style="background: #FF2D8A; color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-weight: 600;">
+                <i class="fa-solid fa-save"></i> Simpan Perubahan
+            </button>
+            <!-- ✅ PASTIKAN INI MENGGUNAKAN dashboard-admin -->
+            <a href="{% url 'admin_users_list' %}" style="background: #E5E7EB; color: #1A0A12; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 600;">
+                <i class="fa-solid fa-times"></i> Batal
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

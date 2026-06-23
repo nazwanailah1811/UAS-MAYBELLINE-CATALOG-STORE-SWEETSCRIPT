@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang — Maybelline</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --pink:#FF2D8A; --pink-light:#FF6FB1; --pink-pale:#FFE8F3;
+  --pink-bg:#FFF4F9; --dark:#1A0A12; --gray:#7B6B74; --white:#FFFFFF;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{ font-family:'DM Sans',sans-serif; background:var(--pink-bg); color:var(--dark); min-height:100vh; padding-bottom:160px; }
+
+.header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 22px; background:white;
+  box-shadow:0 2px 12px rgba(255,45,138,0.07);
+  position:sticky; top:0; z-index:50;
+}
+.back-btn{ width:40px; height:40px; border-radius:13px; background:var(--pink-bg); display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--dark); font-size:15px; border:none; cursor:pointer; }
+.page-title{ font-size:17px; font-weight:700; }
+.clear-btn{ font-size:13px; color:var(--pink); background:none; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-weight:600; }
+
+.select-all{
+  margin:16px 22px 8px; display:flex; align-items:center; gap:10px;
+  background:white; border-radius:14px; padding:12px 16px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.04);
+}
+.chk{ appearance:none; width:20px; height:20px; border:2px solid var(--pink); border-radius:6px; background:white; cursor:pointer; flex-shrink:0; position:relative; }
+.chk:checked{ background:var(--pink); border-color:var(--pink); }
+.chk:checked::after{ content:"\f00c"; font-family:"Font Awesome 6 Free"; font-weight:900; color:white; font-size:10px; display:block; text-align:center; line-height:16px; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:100%; }
+.select-label{ font-size:14px; font-weight:600; }
+.item-count{ margin-left:auto; font-size:12px; color:var(--gray); }
+
+.cart-list{ display:flex; flex-direction:column; gap:12px; padding:0 22px; }
+
+.cart-card{
+  background:white; border-radius:20px; padding:14px 16px;
+  display:flex; align-items:flex-start; gap:13px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.04);
+  position:relative;
+}
+.cart-card:hover{ box-shadow:0 8px 24px rgba(255,45,138,0.10); }
+.img-box{
+  width:72px; height:72px; border-radius:13px;
+  background:var(--pink-bg); flex-shrink:0;
+  overflow:hidden; display:flex; align-items:center; justify-content:center;
+}
+.img-box img{ width:100%; height:100%; object-fit:contain; }
+.cart-info{ flex:1; }
+.cart-name{ font-size:13px; font-weight:700; line-height:1.4; margin-bottom:4px; padding-right:24px; }
+.cart-type{ font-size:11px; color:var(--gray); margin-bottom:6px; }
+.cart-price{ font-size:14px; font-weight:700; color:var(--pink); }
+.delete-btn{ position:absolute; top:12px; right:12px; width:28px; height:28px; border-radius:8px; background:none; border:none; cursor:pointer; color:#BCACB5; font-size:14px; transition:color 0.2s; }
+.delete-btn:hover{ color:#FF2D8A; }
+.qty-row{ display:flex; align-items:center; gap:12px; margin-top:8px; }
+.qty-ctrl{ display:flex; align-items:center; gap:0; background:#F5EFF3; border-radius:12px; padding:2px; }
+.qty-btn{ width:28px; height:28px; border:none; background:none; cursor:pointer; font-size:16px; font-weight:700; color:var(--dark); border-radius:10px; transition:all 0.2s; }
+.qty-btn:hover{ background:var(--pink-pale); color:var(--pink); }
+.qty-num{ min-width:28px; text-align:center; font-size:13px; font-weight:700; }
+.item-total{ margin-left:auto; font-size:13px; font-weight:700; color:var(--pink); }
+
+.empty-state{ text-align:center; padding:80px 30px; }
+.empty-state i{ font-size:60px; color:#E8D4DF; margin-bottom:16px; display:block; }
+.empty-state h3{ font-size:18px; font-weight:700; margin-bottom:8px; }
+.empty-state p{ font-size:14px; color:var(--gray); margin-bottom:24px; }
+.empty-btn{ display:inline-block; padding:13px 28px; background:var(--pink); color:white; border-radius:16px; text-decoration:none; font-weight:700; font-size:14px; transition:transform 0.2s; }
+.empty-btn:hover{ transform:translateY(-2px); }
+
+.summary{
+  margin:20px 22px 80px;
+  background:white; border-radius:20px; padding:20px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.04);
+}
+.summary-title{ font-size:14px; font-weight:700; margin-bottom:14px; }
+.summary-row{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:10px; color:var(--gray); }
+.summary-row span:last-child{ color:var(--dark); font-weight:600; }
+.summary-divider{ border:none; border-top:1px dashed #EDD8E5; margin:12px 0; }
+.summary-total{ display:flex; justify-content:space-between; font-size:15px; font-weight:700; }
+.total-val{ color:var(--pink); font-size:17px; }
+
+.checkout-bar{ position:fixed; bottom:0; left:0; right:0; background:white; padding:16px 22px; box-shadow:0 -4px 20px rgba(255,45,138,0.10); z-index:40; }
+.checkout-btn{
+  display:block; width:100%; padding:16px; text-align:center;
+  background:linear-gradient(135deg,var(--pink),var(--pink-light));
+  color:white; border:none; border-radius:16px; font-family:'DM Sans',sans-serif;
+  font-size:15px; font-weight:700; cursor:pointer;
+  box-shadow:0 6px 18px rgba(255,45,138,0.30);
+  transition:transform 0.2s;
+}
+.checkout-btn:hover:not(:disabled){ transform:translateY(-2px); }
+.checkout-btn:disabled{ background:#D4C5CE; box-shadow:none; cursor:not-allowed; }
+
+.loading{ opacity:0.6; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+  <div class="page-title">Keranjang</div>
+  <button class="clear-btn" id="clearAllBtn">Hapus Semua</button>
+</div>
+
+<div id="cartContent"></div>
+
+<div class="checkout-bar">
+  <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+</div>
+
+<script>
+const USD_TO_IDR = {{ usd_to_idr|default:16500 }};
+let isProcessing = false;
+
+function getCart(){ 
+  try{ 
+    var cart = localStorage.getItem('cart');
+    var parsed = cart ? JSON.parse(cart) : [];
+    return parsed.filter(function(item) { 
+      return item && typeof item === 'object' && item.name !== undefined; 
+    });
+  }catch(e){ 
+    console.error('Error parsing cart:', e);
+    return []; 
+  } 
+}
+
+function saveCart(c, showRender = true){ 
+  try {
+    localStorage.setItem('cart', JSON.stringify(c)); 
+    if (showRender) renderCart(); 
+    
+    var csrfToken = getCookie('csrftoken');
+    if (csrfToken) {
+      fetch('/keranjang/save/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'X-CSRFToken': csrfToken
+        },
+        body: 'cart=' + encodeURIComponent(JSON.stringify(c))
+      }).catch(function(err) { 
+        console.log("Save to server error:", err); 
+      });
+    }
+  } catch(e) {
+    console.error('Error saving cart:', e);
+  }
+}
+
+function getCookie(name) {
+  var cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    var cookies = document.cookie.split(';');
+    for (var i = 0; i < cookies.length; i++) {
+      var cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+function formatRupiahFromNumber(angka){
+  if (isNaN(angka) || angka === null) angka = 0;
+  return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+}
+
+function getSelectedItems() {
+  var checkboxes = document.querySelectorAll('.cart-card .chk');
+  var selectedIndices = [];
+  for(var i = 0; i < checkboxes.length; i++) {
+    if(checkboxes[i] && checkboxes[i].checked) {
+      selectedIndices.push(parseInt(checkboxes[i].getAttribute('data-index')) || i);
+    }
+  }
+  return selectedIndices;
+}
+
+function updateSelectAll() {
+  var checkboxes = document.querySelectorAll('.cart-card .chk');
+  var selectAllCheckbox = document.querySelector('.select-all .chk');
+  if (!selectAllCheckbox) return;
+  
+  if (checkboxes.length === 0) {
+    selectAllCheckbox.checked = false;
+    return;
+  }
+  
+  var allChecked = true;
+  for(var i = 0; i < checkboxes.length; i++) {
+    if(!checkboxes[i].checked) {
+      allChecked = false;
+      break;
+    }
+  }
+  selectAllCheckbox.checked = allChecked;
+}
+
+function updateSummary() {
+  var cart = getCart();
+  var selectedIndices = getSelectedItems();
+  
+  var subtotalRupiah = 0;
+  var selectedCount = 0;
+  
+  for(var i = 0; i < selectedIndices.length; i++) {
+    var idx = selectedIndices[i];
+    if (cart[idx] && idx < cart.length) {
+      var item = cart[idx];
+      var price = parseFloat(item.price) || 0;
+      var qty = parseInt(item.qty) || 1;
+      subtotalRupiah += price * qty;
+      selectedCount++;
+    }
+  }
+  
+  var ongkir = 15000;
+  var totalRupiah = subtotalRupiah + ongkir;
+  
+  var summaryDiv = document.querySelector('.summary');
+  if(summaryDiv) {
+    var subtotalSpan = summaryDiv.querySelector('.summary-row:first-child span:last-child');
+    var ongkirSpan = summaryDiv.querySelector('.summary-row:nth-child(2) span:last-child');
+    var totalSpan = summaryDiv.querySelector('.summary-total .total-val');
+    var checkoutBtn = document.querySelector('.checkout-btn');
+    
+    if(subtotalSpan) subtotalSpan.innerHTML = formatRupiahFromNumber(subtotalRupiah);
+    if(ongkirSpan) ongkirSpan.innerHTML = formatRupiahFromNumber(ongkir);
+    if(totalSpan) totalSpan.innerHTML = formatRupiahFromNumber(totalRupiah);
+    if(checkoutBtn) {
+      if (selectedCount > 0) {
+        checkoutBtn.innerHTML = 'Checkout • ' + formatRupiahFromNumber(totalRupiah);
+        checkoutBtn.disabled = false;
+      } else {
+        checkoutBtn.innerHTML = 'Pilih produk terlebih dahulu';
+        checkoutBtn.disabled = true;
+      }
+    }
+    
+    var itemCountSpan = document.querySelector('.select-all .item-count');
+    if(itemCountSpan) itemCountSpan.textContent = selectedCount + ' dari ' + cart.length + ' produk dipilih';
+  }
+}
+
+function renderCart(){
+  var cart = getCart();
+  var wrap = document.getElementById('cartContent');
+  var clearBtn = document.getElementById('clearAllBtn');
+
+  if(!wrap) return;
+
+  if(cart.length === 0){
+    wrap.innerHTML = '<div class="empty-state"><i class="fa-solid fa-bag-shopping"></i><h3>Keranjang Kosong</h3><p>Yuk, mulai belanja produk Maybelline favoritmu!</p><a href="/" class="empty-btn"><i class="fa-solid fa-store"></i> Mulai Belanja</a></div>';
+    if(clearBtn) clearBtn.disabled = true;
+    return;
+  }
+
+  if(clearBtn) clearBtn.disabled = false;
+
+  var cardsHtml = '';
+  for(var idx = 0; idx < cart.length; idx++) {
+    var item = cart[idx];
+    if (!item) continue;
+    var price = parseFloat(item.price) || 0;
+    var qty = parseInt(item.qty) || 1;
+    var itemTotal = price * qty;
+    var imgSrc = item.img || item.image_link || '';
+    if (!imgSrc) imgSrc = 'https://via.placeholder.com/72x72/FFE8F3/FF2D8A?text=Produk';
+    
+    cardsHtml += '<div class="cart-card" data-cart-index="' + idx + '">';
+    cardsHtml += '<input type="checkbox" class="chk" checked data-index="' + idx + '" style="margin-top:4px;">';
+    cardsHtml += '<div class="img-box"><img src="' + escapeHtml(imgSrc) + '" loading="lazy" onerror="this.src=\'https://via.placeholder.com/72x72/FFE8F3/FF2D8A?text=Produk\'"></div>';
+    cardsHtml += '<div class="cart-info">';
+    cardsHtml += '<div class="cart-name">' + escapeHtml(item.name || 'Produk Maybelline') + '</div>';
+    cardsHtml += '<div class="cart-type">Maybelline</div>';
+    cardsHtml += '<div class="cart-price">' + formatRupiahFromNumber(price) + '</div>';
+    cardsHtml += '<div class="qty-row">';
+    cardsHtml += '<div class="qty-ctrl">';
+    cardsHtml += '<button class="qty-btn" data-action="decr" data-idx="' + idx + '">−</button>';
+    cardsHtml += '<span class="qty-num">' + qty + '</span>';
+    cardsHtml += '<button class="qty-btn" data-action="incr" data-idx="' + idx + '">+</button>';
+    cardsHtml += '</div>';
+    cardsHtml += '<span class="item-total">' + formatRupiahFromNumber(itemTotal) + '</span>';
+    cardsHtml += '</div></div>';
+    cardsHtml += '<button class="delete-btn" data-idx="' + idx + '"><i class="fa-regular fa-trash-can"></i></button>';
+    cardsHtml += '</div>';
+  }
+
+  wrap.innerHTML = '<div class="select-all"><input type="checkbox" class="chk" checked><span class="select-label">Pilih Semua</span><span class="item-count">' + cart.length + ' dari ' + cart.length + ' produk dipilih</span></div><div class="cart-list">' + cardsHtml + '</div><div class="summary"><div class="summary-title">Ringkasan Belanja</div><div class="summary-row"><span>Subtotal (produk dipilih)</span><span>Rp 0</span></div><div class="summary-row"><span>Ongkos Kirim</span><span>Rp 0</span></div><hr class="summary-divider"><div class="summary-total"><span>Total</span><span class="total-val">Rp 0</span></div></div>';
+  
+  attachEventListeners();
+  updateSelectAll();
+  updateSummary();
+}
+
+function attachEventListeners() {
+  var selectAllChk = document.querySelector('.select-all .chk');
+  if(selectAllChk) {
+    var newSelectAll = selectAllChk.cloneNode(true);
+    selectAllChk.parentNode.replaceChild(newSelectAll, selectAllChk);
+    newSelectAll.addEventListener('change', function(e) {
+      var isChecked = e.target.checked;
+      var checkboxes = document.querySelectorAll('.cart-card .chk');
+      for(var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = isChecked;
+      }
+      updateSummary();
+    });
+  }
+  
+  var itemCheckboxes = document.querySelectorAll('.cart-card .chk');
+  for(var i = 0; i < itemCheckboxes.length; i++) {
+    var chk = itemCheckboxes[i];
+    var newChk = chk.cloneNode(true);
+    chk.parentNode.replaceChild(newChk, chk);
+    newChk.addEventListener('change', function() {
+      updateSelectAll();
+      updateSummary();
+    });
+  }
+  
+  var decrBtns = document.querySelectorAll('.qty-btn[data-action="decr"]');
+  for(var i = 0; i < decrBtns.length; i++) {
+    var btn = decrBtns[i];
+    var newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+    newBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var idx = parseInt(this.getAttribute('data-idx'));
+      if (!isNaN(idx)) changeQty(idx, -1);
+    });
+  }
+  
+  var incrBtns = document.querySelectorAll('.qty-btn[data-action="incr"]');
+  for(var i = 0; i < incrBtns.length; i++) {
+    var btn = incrBtns[i];
+    var newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+    newBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var idx = parseInt(this.getAttribute('data-idx'));
+      if (!isNaN(idx)) changeQty(idx, 1);
+    });
+  }
+  
+  var delBtns = document.querySelectorAll('.delete-btn');
+  for(var i = 0; i < delBtns.length; i++) {
+    var delBtn = delBtns[i];
+    var newDelBtn = delBtn.cloneNode(true);
+    delBtn.parentNode.replaceChild(newDelBtn, delBtn);
+    newDelBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var idx = parseInt(this.getAttribute('data-idx'));
+      if (!isNaN(idx)) removeItem(idx);
+    });
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+function changeQty(idx, delta){
+  var cart = getCart();
+  if (!cart[idx]) return;
+  var newQty = Math.max(1, (cart[idx].qty || 1) + delta);
+  cart[idx].qty = newQty;
+  saveCart(cart);
+}
+
+function removeItem(idx){
+  var cart = getCart();
+  if (idx >= 0 && idx < cart.length) {
+    cart.splice(idx, 1);
+    saveCart(cart);
+  }
+}
+
+function clearCart(){
+  if(confirm('Hapus semua produk dari keranjang?')){ 
+    saveCart([]); 
+  }
+}
+
+function addToCart(productId, productName, productPriceUSD, productImage) {
+    var cart = getCart();
+    
+    // ✅ HARGA HARUS DALAM USD (contoh: 10.29, 14.99, dll)
+    var priceUsd = parseFloat(productPriceUSD) || 0;
+    
+    console.log("📦 Adding to cart:", productName);
+    console.log("💰 Price USD:", priceUsd);
+    
+    var existingIndex = -1;
+    for (var i = 0; i < cart.length; i++) {
+        if (cart[i].id == productId) {
+            existingIndex = i;
+            break;
+        }
+    }
+    
+    if (existingIndex !== -1) {
+        cart[existingIndex].qty = (cart[existingIndex].qty || 1) + 1;
+    } else {
+        cart.push({
+            id: productId,
+            name: productName,
+            price: priceUsd,  // ✅ SIMPAN DALAM USD
+            img: productImage,
+            qty: 1
+        });
+    }
+    
+    saveCart(cart);
+    
+    var shortName = productName.length > 30 ? productName.substring(0, 30) + '...' : productName;
+    showToast('🛍️ ' + shortName + ' ditambahkan ke keranjang!');
+}
+
+function doCheckout() {
+  if (isProcessing) return;
+  
+  var cart = getCart();
+  if(cart.length === 0){
+    alert('Keranjang kosong!');
+    return;
+  }
+  
+  var selectedIndices = getSelectedItems();
+  if (selectedIndices.length === 0) {
+    alert('Silakan pilih minimal satu produk untuk checkout');
+    return;
+  }
+  
+  isProcessing = true;
+  var checkoutBtn = document.querySelector('.checkout-btn');
+  if (checkoutBtn) {
+    checkoutBtn.disabled = true;
+    checkoutBtn.innerHTML = 'Memproses...';
+  }
+  
+  var selectedItems = [];
+  for(var i = 0; i < selectedIndices.length; i++) {
+    var idx = selectedIndices[i];
+    if (cart[idx]) {
+      selectedItems.push(cart[idx]);
+    }
+  }
+  
+  var csrfToken = getCookie('csrftoken');
+  
+  fetch('/keranjang/save/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'X-CSRFToken': csrfToken || ''
+    },
+    body: 'cart=' + encodeURIComponent(JSON.stringify(selectedItems))
+  })
+  .then(function(response){
+    if (!response.ok) {
+      throw new Error('Server response: ' + response.status);
+    }
+    return response.json();
+  })
+  .then(function(data){
+    window.location.href = '/alamat-pengiriman/';
+  })
+  .catch(function(error){
+    console.error('Checkout error:', error);
+    alert('Checkout gagal: ' + error.message + '. Silakan coba lagi.');
+    if (checkoutBtn) {
+      checkoutBtn.disabled = false;
+      var selectedCount = getSelectedItems().length;
+      var subtotal = 0;
+      var selectedIdx = getSelectedItems();
+      for(var i = 0; i < selectedIdx.length; i++) {
+        if(cart[selectedIdx[i]]) {
+          subtotal += (parseFloat(cart[selectedIdx[i]].price) || 0) * (cart[selectedIdx[i]].qty || 1);
+        }
+      }
+      checkoutBtn.innerHTML = 'Checkout • ' + formatRupiahFromNumber(subtotal + 15000);
+    }
+    isProcessing = false;
+  });
+}
+
+function syncCartFromServer() {
+  var csrfToken = getCookie('csrftoken');
+  if (!csrfToken) {
+    renderCart();
+    return;
+  }
+  
+  fetch('/keranjang/get/', {
+    method: 'GET',
+    headers: {
+      'X-CSRFToken': csrfToken
+    },
+    credentials: 'same-origin'
+  })
+  .then(function(response) { 
+    if (!response.ok) throw new Error('Sync failed');
+    return response.json(); 
+  })
+  .then(function(data) {
+    if(data && data.cart && Array.isArray(data.cart) && data.cart.length > 0) {
+      var localCart = getCart();
+      var serverCart = data.cart;
+      
+      var mergedMap = {};
+      for(var i = 0; i < serverCart.length; i++) {
+        var item = serverCart[i];
+        if(item && item.name) {
+          mergedMap[item.name] = {
+            name: item.name,
+            price: item.price,
+            img: item.img || item.image_link,
+            qty: item.qty || 1
+          };
+        }
+      }
+      
+      for(var i = 0; i < localCart.length; i++) {
+        var lItem = localCart[i];
+        if(lItem && lItem.name && mergedMap[lItem.name]) {
+          mergedMap[lItem.name].qty = Math.max(mergedMap[lItem.name].qty, lItem.qty || 1);
+        } else if(lItem && lItem.name) {
+          mergedMap[lItem.name] = lItem;
+        }
+      }
+      
+      var mergedCart = Object.values(mergedMap);
+      localStorage.setItem('cart', JSON.stringify(mergedCart));
+    }
+    renderCart();
+  })
+  .catch(function(err) { 
+    console.log("Error syncing cart:", err);
+    renderCart();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var clearBtn = document.getElementById('clearAllBtn');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', clearCart);
+  }
+  
+  var checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', doCheckout);
+  }
+  
+  syncCartFromServer();
+});
+</script>
+</body>
+</html>

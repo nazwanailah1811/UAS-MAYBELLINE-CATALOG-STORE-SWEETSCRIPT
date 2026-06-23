@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesanan Saya - Maybelline</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #FF1493;
+    --primary-light: #FFE4F1;
+    --bg: #FFF5F7;
+    --card: #FFFFFF;
+    --text: #1A1A1A;
+    --muted: #9E9E9E;
+    --border: #F0E6EC;
+    --status-pending: #FF9800;
+    --status-diproses: #2196F3;
+    --status-dikirim: #4CAF50;
+    --status-selesai: #4CAF50;
+    --status-batal: #dc2626;
+}
+
+body {
+    background: var(--bg);
+    min-height: 100vh;
+    padding-bottom: 90px;
+}
+
+.header {
+    background: white;
+    padding: 20px 5% 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.back-btn:hover { background: var(--primary-light); }
+
+.header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+.tab.active {
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+    font-weight: 700;
+}
+
+.content {
+    padding: 16px 5%;
+}
+
+.order-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    transition: transform 0.1s;
+}
+
+.order-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255,20,147,0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.order-id {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.order-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-Pending  { background: #FFF3E0; color: #FF9800; }
+.status-Diproses { background: #E3F2FD; color: #2196F3; }
+.status-Dikirim  { background: #E8F5E9; color: #4CAF50; }
+.status-Selesai  { background: #E8F5E9; color: #4CAF50; }
+.status-Batal    { background: #FFEBEE; color: #dc2626; }
+
+.product-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.product-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    background: var(--bg);
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.product-qty {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 12px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.total-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.total-amount {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-detail {
+    background: white;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+}
+
+.btn-detail:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-cancel {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1.5px solid #dc2626;
+}
+
+.btn-cancel:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    display: none;
+}
+
+.empty-state.visible { display: block; }
+
+.empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.empty-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.empty-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.btn-shop {
+    padding: 12px 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 5%;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    z-index: 50;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+}
+
+.bottom-nav i { font-size: 22px; }
+.bottom-nav a.active { color: var(--primary); }
+
+@media (min-width: 768px) {
+    .content { padding: 20px 8%; }
+    .header { padding: 20px 8% 0; }
+    .orders-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .order-card { margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-top">
+        <a href="/account/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="header-title">Pesanan Saya</div>
+        <div style="width: 40px;"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+        <button class="tab active" data-status="semua" onclick="filterTab(this, 'semua')">Semua</button>
+        <button class="tab" data-status="Pending" onclick="filterTab(this, 'Pending')">Pending</button>
+        <button class="tab" data-status="Diproses" onclick="filterTab(this, 'Diproses')">Diproses</button>
+        <button class="tab" data-status="Dikirim" onclick="filterTab(this, 'Dikirim')">Dikirim</button>
+        <button class="tab" data-status="Selesai" onclick="filterTab(this, 'Selesai')">Selesai</button>
+        <button class="tab" data-status="Batal" onclick="filterTab(this, 'Batal')">Batal</button>
+    </div>
+</div>
+
+<div class="content">
+    <div class="orders-grid" id="ordersGrid"></div>
+    <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📦</div>
+        <div class="empty-title">Belum ada pesanan</div>
+        <div class="empty-subtitle">Pesanan pada kategori ini masih kosong</div>
+        <a href="/" class="btn-shop">Mulai Belanja</a>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="/"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+    <a href="/kategori/"><i class="fa-solid fa-table-cells"></i><span>Kategori</span></a>
+    <a href="/favorite/"><i class="fa-regular fa-heart"></i><span>Favorit</span></a>
+    <a href="/keranjang/"><i class="fa-solid fa-cart-shopping"></i><span>Keranjang</span></a>
+    <a href="/account/"><i class="fa-solid fa-user"></i><span>Akun</span></a>
+</nav>
+
+<script>
+
+var daftarPesanan = [
+    {% for order in daftar_pesanan %}
+    {
+        "id": {{ order.id }},
+        "order_id": "ORD-{{ order.id }}",
+        "date": "{{ order.created_at|date:'d M Y, H:i' }}",
+        "status": "{{ order.status }}",
+        "product_name": "{{ order.product_name|escapejs }}",
+        "quantity": 1,
+        "total_price": {{ order.total_price|default:0 }},
+        "product_image": "{{ order.product_image|default:'https://via.placeholder.com/60' }}"
+    }{% if not forloop.last %},{% endif %}
+    {% empty %}
+    // Tidak ada pesanan
+    {% endfor %}
+];
+
+console.log("📦 Daftar Pesanan:", daftarPesanan);
+console.log("📦 Jumlah Pesanan:", daftarPesanan.length);
+
+
+function formatRp(n) {
+    if (isNaN(n) || n === 0) return 'Rp 0';
+    return 'Rp ' + n.toLocaleString('id-ID');
+}
+
+function getStatusClass(status) {
+    var map = {
+        'Pending': 'status-Pending',
+        'Diproses': 'status-Diproses',
+        'Dikirim': 'status-Dikirim',
+        'Selesai': 'status-Selesai',
+        'Batal': 'status-Batal'
+    };
+    return map[status] || 'status-Pending';
+}
+
+function getStatusLabel(status) {
+    var map = {
+        'Pending': 'Menunggu',
+        'Diproses': 'Diproses',
+        'Dikirim': 'Dikirim',
+        'Selesai': 'Selesai',
+        'Batal': 'Dibatalkan'
+    };
+    return map[status] || status;
+}
+
+function canCancel(status) {
+    return status === 'Pending' || status === 'Diproses';
+}
+
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function cancelOrder(orderId) {
+    if (confirm('⚠️ Yakin ingin membatalkan pesanan ini? Pesanan yang sudah dibatalkan tidak dapat dikembalikan.')) {
+        var btn = event.target;
+        var originalText = btn.innerText;
+        btn.innerText = '...';
+        btn.disabled = true;
+        
+        fetch('/pesanan/batal/' + orderId + '/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.success) {
+                alert('✅ Pesanan berhasil dibatalkan');
+                location.reload();
+            } else {
+                alert('❌ Gagal membatalkan pesanan');
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        })
+        .catch(function() {
+            alert('❌ Terjadi kesalahan, silakan coba lagi');
+            btn.innerText = originalText;
+            btn.disabled = false;
+        });
+    }
+}
+
+function renderOrders(status) {
+    var grid = document.getElementById('ordersGrid');
+    var empty = document.getElementById('emptyState');
+
+    var filtered = daftarPesanan;
+    if (status !== 'semua') {
+        filtered = [];
+        for (var i = 0; i < daftarPesanan.length; i++) {
+            if (daftarPesanan[i].status === status) {
+                filtered.push(daftarPesanan[i]);
+            }
+        }
+    }
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.add('visible');
+        return;
+    }
+
+    empty.classList.remove('visible');
+    var html = '';
+
+    for (var i = 0; i < filtered.length; i++) {
+        var order = filtered[i];
+        var priceRupiah = order.total_price;
+        var totalRupiah = priceRupiah * order.quantity;
+        var canCancelOrder = canCancel(order.status);
+        
+        html += '<div class="order-card">';
+        html += '<div class="card-header">';
+        html += '<div>';
+        html += '<div class="order-id">' + order.order_id + '</div>';
+        html += '<div class="order-date">' + order.date + '</div>';
+        html += '</div>';
+        html += '<span class="status-badge ' + getStatusClass(order.status) + '">' + getStatusLabel(order.status) + '</span>';
+        html += '</div>';
+        html += '<div class="product-row">';
+        html += '<img class="product-img" src="' + order.product_image + '" alt="' + order.product_name + '" onerror="this.src=\'https://via.placeholder.com/60?text=Product\'">';
+        html += '<div class="product-info">';
+        html += '<div class="product-name">' + order.product_name + '</div>';
+        html += '<div class="product-qty">' + order.quantity + ' x ' + formatRp(priceRupiah) + '</div>';
+        html += '</div></div>';
+        html += '<div class="divider"></div>';
+        html += '<div class="card-footer">';
+        html += '<div>';
+        html += '<div class="total-label">Total Pembayaran</div>';
+        html += '<div class="total-amount">' + formatRp(totalRupiah) + '</div>';
+        html += '</div>';
+        html += '<div class="btn-group">';
+        html += '<button class="action-btn btn-detail" onclick="window.location.href=\'/tracking/' + order.id + '/\'"><i class="fa-solid fa-map-location-dot"></i> Lacak</button>';
+        if (canCancelOrder) {
+            html += '<button class="action-btn btn-cancel" onclick="cancelOrder(' + order.id + ')">Batalkan</button>';
+        }
+        html += '</div></div></div>';
+    }
+    
+    grid.innerHTML = html;
+}
+
+window.filterTab = function(el, status) {
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+    }
+    el.classList.add('active');
+    renderOrders(status);
+};
+
+window.cancelOrder = cancelOrder;
+
+renderOrders('semua');
+</script>
+
+</body>
+</html>

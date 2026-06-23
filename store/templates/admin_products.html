@@ -1,0 +1,56 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}Kelola Produk - Admin{% endblock %}
+
+{% block page_title %}Kelola Produk{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h3><i class="fa-solid fa-box" style="color: #FF2D8A;"></i> Daftar Produk Maybelline</h3>
+    <span style="font-size: 14px; color: #64748b;">Total: {{ products|length }} Produk</span>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <form method="GET" style="display: flex; gap: 10px;">
+        <input type="text" name="search" placeholder="Cari produk..." value="{{ request.GET.search }}" style="flex:1; padding: 10px 16px; border: 1px solid #EDD8E5; border-radius: 12px; font-family: 'DM Sans', sans-serif;">
+        <button type="submit" style="background: #FF2D8A; color: white; border: none; padding: 10px 24px; border-radius: 12px; cursor: pointer; font-weight: 600;">Cari</button>
+    </form>
+</div>
+
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Gambar</th>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>
+                    <img src="{{ product.image_link }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" 
+                         onerror="this.src='https://via.placeholder.com/50/FFE8F3/FF2D8A?text=No+Image'">
+                </td>
+                <td>{{ product.name|truncatechars:50 }}</td>
+                <td>{{ product.product_type|default:"-"|title }}</td>
+                <td>{{ product.price_rupiah|default:"Rp 0" }}</td>
+                <td>⭐ {{ product.rating|default:"0" }}/5</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-box-open" style="font-size: 40px; color: #ccc;"></i>
+                    <p style="margin-top: 12px;">Tidak ada produk ditemukan</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

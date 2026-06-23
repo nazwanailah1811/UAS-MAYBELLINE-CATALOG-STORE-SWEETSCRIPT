@@ -1,0 +1,229 @@
+{% extends 'base_admin.html' %}
+{% load humanize %}
+
+{% block title %}Kelola Pesanan - Admin{% endblock %}
+
+{% block page_title %}Kelola Pesanan{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h3><i class="fa-solid fa-truck" style="color: #FF2D8A;"></i> Daftar Pesanan</h3>
+    <span style="font-size: 14px; color: #64748b;">Total: {{ orders|length }} Pesanan</span>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div style="padding: 12px; border-radius: 8px; margin-bottom: 16px; 
+            background: {% if message.tags == 'success' %}#E8F5E9; color: #2E7D32;
+            {% elif message.tags == 'error' %}#FFEBEE; color: #C62828;
+            {% else %}#FFF3E0; color: #E65100;{% endif %}">
+            <i class="fas {% if message.tags == 'success' %}fa-check-circle
+            {% elif message.tags == 'error' %}fa-exclamation-circle
+            {% else %}fa-info-circle{% endif %}"></i>
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Produk</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr id="order-row-{{ order.id }}">
+                <td><strong>#{{ order.id }}</strong></td>
+                <td>
+                    <strong>{{ order.user.username }}</strong>
+                    <br><small style="color: #7B6B74;">{{ order.user.email }}</small>
+                </td>
+                <td>{{ order.product_name|truncatechars:35 }}</td>
+                <td><strong style="color: #FF2D8A;">Rp {{ order.total_price|intcomma }}</strong></td>
+                <td>
+                    <!-- ✅ PERBAIKI: Gunakan dashboard-admin BUKAN admin -->
+                    <form method="POST" action="/dashboard-admin/orders/update/{{ order.id }}/" style="display:inline;" id="status-form-{{ order.id }}">
+                        {% csrf_token %}
+                        <select name="status" style="padding: 6px 12px; border-radius: 8px; border: 1px solid #EDD8E5; background: white; cursor: pointer;" onchange="updateStatus({{ order.id }})">
+                            <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>⏳ Pending</option>
+                            <option value="Diproses" {% if order.status == 'Diproses' %}selected{% endif %}>📦 Diproses</option>
+                            <option value="Dikirim" {% if order.status == 'Dikirim' %}selected{% endif %}>🚚 Dikirim</option>
+                            <option value="Selesai" {% if order.status == 'Selesai' %}selected{% endif %}>✅ Selesai</option>
+                            <option value="Batal" {% if order.status == 'Batal' %}selected{% endif %}>❌ Batal</option>
+                        </select>
+                    </form>
+                </td>
+                <td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
+                <td>
+                    <button onclick="viewOrderDetail({{ order.id }})" style="background: #FF2D8A; color: white; border: none; padding: 6px 14px; border-radius: 8px; cursor: pointer;">
+                        <i class="fa-solid fa-eye"></i> Detail
+                    </button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-inbox" style="font-size: 40px; color: #ccc;"></i>
+                    <p style="margin-top: 12px;">Belum ada pesanan</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal Detail Pesanan -->
+<div id="orderDetailModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 24px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+        <div style="background: linear-gradient(135deg, #FF2D8A, #FF6FB1); padding: 16px 20px; border-radius: 24px 24px 0 0; display: flex; justify-content: space-between; align-items: center;">
+            <h5 style="color: white; margin: 0;"><i class="fa-solid fa-receipt"></i> Detail Pesanan</h5>
+            <button onclick="closeModal()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">&times;</button>
+        </div>
+        <div id="orderDetailContent" style="padding: 20px;">
+            <div style="text-align: center; padding: 40px;">
+                <div style="border: 3px solid #FF2D8A; border-top-color: transparent; width: 40px; height: 40px; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div>
+                <p>Memuat detail...</p>
+            </div>
+        </div>
+        <div style="padding: 16px 20px; border-top: 1px solid #EDD8E5; text-align: right;">
+            <button onclick="closeModal()" style="background: #ccc; color: white; border: none; padding: 10px 24px; border-radius: 12px; cursor: pointer;">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+
+<script>
+function openModal() {
+    document.getElementById('orderDetailModal').style.display = 'flex';
+}
+function closeModal() {
+    document.getElementById('orderDetailModal').style.display = 'none';
+}
+
+function viewOrderDetail(orderId) {
+    openModal();
+    var contentDiv = document.getElementById('orderDetailContent');
+    contentDiv.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="border: 3px solid #FF2D8A; border-top-color: transparent; width: 40px; height: 40px; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div><p>Memuat detail...</p></div>';
+    
+    fetch('/api/order-detail/' + orderId + '/')
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            var html = '';
+            html += '<div style="margin-bottom: 20px;">';
+            html += '<h6 style="border-bottom: 1px solid #EDD8E5; padding-bottom: 8px; margin-bottom: 12px;">Informasi Customer</h6>';
+            html += '<p><strong>Nama:</strong> ' + (data.customer_name || '-') + '<br><strong>Email:</strong> ' + (data.customer_email || '-') + '</p>';
+            html += '</div>';
+            html += '<div style="margin-bottom: 20px;">';
+            html += '<h6 style="border-bottom: 1px solid #EDD8E5; padding-bottom: 8px; margin-bottom: 12px;">Detail Pesanan</h6>';
+            html += '<p><strong>ID Pesanan:</strong> #' + data.order_id + '<br><strong>Tanggal:</strong> ' + data.order_date + '<br><strong>Status:</strong> ' + data.order_status + '</p>';
+            html += '</div>';
+            html += '<div style="margin-bottom: 20px;">';
+            html += '<h6 style="border-bottom: 1px solid #EDD8E5; padding-bottom: 8px; margin-bottom: 12px;">Produk yang Dibeli</h6>';
+            for (var i = 0; i < data.items.length; i++) {
+                var item = data.items[i];
+                html += '<div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EDD8E5; align-items: center;">';
+                html += '<img src="' + (item.image || 'https://via.placeholder.com/50') + '" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">';
+                html += '<div style="flex: 1;"><strong>' + (item.name || 'Produk') + '</strong><br>' + (item.quantity || 1) + ' x Rp ' + Number(item.price || 0).toLocaleString() + '</div>';
+                html += '<div><strong>Rp ' + Number((item.price || 0) * (item.quantity || 1)).toLocaleString() + '</strong></div>';
+                html += '</div>';
+            }
+            html += '</div>';
+            html += '<div style="border-top: 2px solid #EDD8E5; padding-top: 16px; margin-top: 8px;">';
+            html += '<div style="display: flex; justify-content: space-between; align-items: center;">';
+            html += '<strong>Total Pembayaran</strong>';
+            html += '<strong style="color: #FF2D8A; font-size: 18px;">Rp ' + Number(data.total || 0).toLocaleString() + '</strong>';
+            html += '</div></div>';
+            contentDiv.innerHTML = html;
+        })
+        .catch(function() {
+            contentDiv.innerHTML = '<div style="text-align: center; padding: 40px; color: #F44336;"><i class="fas fa-exclamation-circle" style="font-size: 40px; margin-bottom: 16px; display: block;"></i><p>Gagal memuat detail</p></div>';
+        });
+}
+
+function updateStatus(orderId) {
+    // Submit form dengan AJAX tanpa reload
+    const form = document.getElementById('status-form-' + orderId);
+    const formData = new FormData(form);
+    
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+        }
+    })
+    .then(response => {
+        if (response.redirected) {
+            window.location.href = response.url;
+        } else {
+            // Tampilkan pesan sukses
+            showMessage('success', '✅ Status pesanan #' + orderId + ' berhasil diperbarui!');
+        }
+    })
+    .catch(error => {
+        location.reload();
+    });
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function showMessage(type, text) {
+    // Hapus pesan lama
+    const oldMessages = document.querySelectorAll('.custom-message');
+    oldMessages.forEach(el => el.remove());
+    
+    const colors = {
+        success: '#E8F5E9, #2E7D32',
+        error: '#FFEBEE, #C62828',
+        warning: '#FFF3E0, #E65100'
+    };
+    const bgColor = colors[type] ? colors[type].split(', ')[0] : '#E8F5E9';
+    const textColor = colors[type] ? colors[type].split(', ')[1] : '#2E7D32';
+    
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'custom-message';
+    msgDiv.style.cssText = 'padding: 12px; border-radius: 8px; margin-bottom: 16px; background: ' + bgColor + '; color: ' + textColor + ';';
+    msgDiv.innerHTML = text;
+    
+    const container = document.querySelector('.content-box') || document.querySelector('.admin-content');
+    if (container) {
+        container.insertBefore(msgDiv, container.firstChild);
+    }
+    
+    setTimeout(function() {
+        if (msgDiv) {
+            msgDiv.style.transition = 'opacity 0.5s';
+            msgDiv.style.opacity = '0';
+            setTimeout(function() { msgDiv.remove(); }, 500);
+        }
+    }, 4000);
+}
+</script>
+{% endblock %}

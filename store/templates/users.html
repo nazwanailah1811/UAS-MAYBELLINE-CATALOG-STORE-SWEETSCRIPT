@@ -1,0 +1,58 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block page_title %}Manajemen User{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+    <h3 style="margin-bottom: 0;">
+        <i class="fa-solid fa-users-gear" style="color: #ff4f9a; margin-right: 8px;"></i> Manajemen Hak Akses User
+    </h3>
+    <span style="font-size: 14px; color: #64748b; font-weight: 500;">Total: {{ users|length }} Pengguna</span>
+</div>
+
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                    {% if user.is_staff %}
+                        <span class="badge-admin">Admin</span>
+                    {% else %}
+                        <span class="badge-customer">Customer</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if user.is_active %}
+                        <span class="badge-active">✓ Aktif</span>
+                    {% else %}
+                        <span class="badge-inactive">✗ Nonaktif</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/dashboard-admin/users/edit/{{ user.id }}/" class="btn-edit">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                    <a href="/dashboard-admin/users/delete/{{ user.id }}/" class="btn-delete" onclick="return confirm('Hapus user ini?')">
+                        <i class="fa-solid fa-trash"></i> Hapus
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

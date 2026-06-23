@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maybelline - {% block title %}Beranda{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: #FFF4F9; padding-bottom: 80px; }
+        
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            background: white;
+            box-shadow: 0 2px 12px rgba(255,45,138,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF2D8A, #FF8DC7);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: #FFE8F3;
+            border: none;
+            cursor: pointer;
+            color: #FF2D8A;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .nav-icon-btn:hover {
+            background: #FF2D8A;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 0;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0 14px;
+            box-shadow: 0 -4px 20px rgba(255,45,138,0.10);
+            border-radius: 20px 20px 0 0;
+            z-index: 100;
+        }
+        .nav-item {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #B8A4B2;
+            font-size: 10px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: #FF2D8A; }
+        .nav-item:hover { color: #FF6FB1; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <button class="nav-icon-btn" id="openSidebarBtn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="logo">MAYBELLINE</div>
+    <a href="/keranjang/" class="nav-icon-btn" id="cartBtn">
+        <i class="fa-solid fa-bag-shopping"></i>
+    </a>
+</nav>
+
+<!-- SIDEBAR COMPONENT -->
+{% include 'sidebar_component.html' %}
+
+<!-- Main Content -->
+<div class="main-content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="nav-item active"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+    <a href="/kategori/" class="nav-item"><i class="fa-solid fa-table-cells"></i><span>Kategori</span></a>
+    <a href="/favorite/" class="nav-item"><i class="fa-regular fa-heart"></i><span>Favorit</span></a>
+    <a href="/keranjang/" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Keranjang</span></a>
+    <a href="/account/" class="nav-item"><i class="fa-regular fa-user"></i><span>Akun</span></a>
+</nav>
+
+<script>
+// Sidebar toggle functions
+var sidebarContainer = document.getElementById('sidebarContainer');
+var sidebarOverlay = document.getElementById('sidebarOverlay');
+var openBtn = document.getElementById('openSidebarBtn');
+var closeBtn = document.getElementById('closeSidebarBtn');
+
+function openSidebar() {
+    if (sidebarContainer) sidebarContainer.classList.add('open');
+    if (sidebarOverlay) sidebarOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeSidebar() {
+    if (sidebarContainer) sidebarContainer.classList.remove('open');
+    if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+if (openBtn) openBtn.addEventListener('click', openSidebar);
+if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeSidebar();
+});
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

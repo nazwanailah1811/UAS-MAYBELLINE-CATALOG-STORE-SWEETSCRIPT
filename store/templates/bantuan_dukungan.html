@@ -1,0 +1,658 @@
+{% extends 'base_customer.html' %}
+{% load static %}
+
+{% block title %}Bantuan & Dukungan - Maybelline{% endblock %}
+
+{% block extra_css %}
+<style>
+    .support-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px 22px;
+    }
+    
+    /* Header */
+    .support-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .support-header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 8px;
+    }
+    .support-header p {
+        font-size: 14px;
+        color: #7B6B74;
+    }
+    
+    /* Quick Contact Cards */
+    .quick-contact {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+    @media (min-width: 600px) {
+        .quick-contact {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+    .contact-card {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        text-decoration: none;
+        display: block;
+    }
+    .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(255,45,138,0.15);
+    }
+    .contact-icon {
+        width: 55px;
+        height: 55px;
+        background: #FFE8F3;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+    }
+    .contact-icon i {
+        font-size: 22px;
+        color: #FF2D8A;
+    }
+    .contact-card h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 4px;
+    }
+    .contact-card p {
+        font-size: 11px;
+        color: #7B6B74;
+    }
+    
+    /* Live Chat Section */
+    .live-chat {
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: white;
+    }
+    .live-chat-info {
+        flex: 1;
+    }
+    .live-chat-info h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+    .live-chat-info p {
+        font-size: 13px;
+        opacity: 0.9;
+    }
+    .live-chat-btn {
+        background: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 40px;
+        color: #FF2D8A;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .live-chat-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    /* Support Sections */
+    .support-section {
+        background: white;
+        border-radius: 24px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #FFE8F3;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-title i {
+        color: #FF2D8A;
+    }
+    
+    /* Info Grid */
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    @media (min-width: 600px) {
+        .info-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+        background: #FFF4F9;
+        border-radius: 16px;
+        transition: all 0.3s;
+    }
+    .info-item:hover {
+        background: #FFE8F3;
+        transform: translateX(4px);
+    }
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .info-icon i {
+        font-size: 18px;
+        color: #FF2D8A;
+    }
+    .info-content h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1A0A12;
+        margin-bottom: 4px;
+    }
+    .info-content p {
+        font-size: 12px;
+        color: #7B6B74;
+        line-height: 1.5;
+    }
+    
+    /* Complaint Form */
+    .complaint-form {
+        margin-top: 20px;
+    }
+    .form-group {
+        margin-bottom: 16px;
+    }
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1A0A12;
+        margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid #EDD8E5;
+        border-radius: 14px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #FF2D8A;
+        box-shadow: 0 0 0 3px rgba(255,45,138,0.1);
+    }
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+    .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255,45,138,0.3);
+    }
+    
+    /* FAQ Mini */
+    .faq-mini-item {
+        padding: 12px 0;
+        border-bottom: 1px solid #F0E6EC;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .faq-mini-item:last-child {
+        border-bottom: none;
+    }
+    .faq-mini-item:hover {
+        padding-left: 8px;
+    }
+    .faq-mini-question {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1A0A12;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .faq-mini-question i {
+        color: #FF2D8A;
+        font-size: 12px;
+        transition: transform 0.3s;
+    }
+    .faq-mini-answer {
+        font-size: 12px;
+        color: #7B6B74;
+        padding-top: 8px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    .faq-mini-answer.open {
+        max-height: 200px;
+    }
+    
+    /* Toast Message */
+    .toast-message {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1A0A12;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+    
+    /* Modal */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+    }
+    .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    .modal-content {
+        background: white;
+        width: 90%;
+        max-width: 400px;
+        border-radius: 24px;
+        padding: 24px;
+        transform: scale(0.9);
+        transition: transform 0.3s;
+    }
+    .modal-overlay.show .modal-content {
+        transform: scale(1);
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+    .modal-header h3 {
+        font-size: 18px;
+        font-weight: 700;
+    }
+    .close-modal {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #7B6B74;
+    }
+    .modal-body {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #7B6B74;
+    }
+    .modal-footer {
+        display: flex;
+        gap: 12px;
+    }
+    .modal-btn {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+    }
+    .modal-btn-cancel {
+        background: #F0E6EC;
+        color: #1A0A12;
+    }
+    .modal-btn-confirm {
+        background: #FF2D8A;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="support-container">
+    <div class="support-header">
+        <h1>Bantuan & Dukungan</h1>
+        <p>Kami siap membantu Anda dengan segala keluhan dan pertanyaan</p>
+    </div>
+    
+    <!-- Quick Contact -->
+    <div class="quick-contact">
+        <a href="tel:+6281299887766" class="contact-card">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <h4>Telepon</h4>
+            <p>+62 812-9988-7766</p>
+        </a>
+        <a href="https://wa.me/6281299887766" target="_blank" class="contact-card">
+            <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <h4>WhatsApp</h4>
+            <p>Chat Sekarang</p>
+        </a>
+        <a href="mailto:cs@maybelline.co.id" class="contact-card">
+            <div class="contact-icon"><i class="fa-regular fa-envelope"></i></div>
+            <h4>Email</h4>
+            <p>cs@maybelline.co.id</p>
+        </a>
+        <div class="contact-card" onclick="showLiveChat()">
+            <div class="contact-icon"><i class="fa-regular fa-comment-dots"></i></div>
+            <h4>Live Chat</h4>
+            <p>CS Online 24/7</p>
+        </div>
+    </div>
+    
+    <!-- Live Chat Banner -->
+    <div class="live-chat">
+        <div class="live-chat-info">
+            <h3>💬 Live Chat 24 Jam</h3>
+            <p>Butuh jawaban cepat? Chat dengan customer service kami</p>
+        </div>
+        <button class="live-chat-btn" onclick="showLiveChat()">
+            <i class="fa-regular fa-comment-dots"></i> Mulai Chat
+        </button>
+    </div>
+    
+    <!-- Informasi Kontak -->
+    <div class="support-section">
+        <div class="section-title">
+            <i class="fa-regular fa-clock"></i>
+            <span>Jam Operasional Customer Service</span>
+        </div>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-regular fa-calendar"></i></div>
+                <div class="info-content">
+                    <h4>Senin - Jumat</h4>
+                    <p>09:00 - 21:00 WIB</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-regular fa-calendar"></i></div>
+                <div class="info-content">
+                    <h4>Sabtu - Minggu</h4>
+                    <p>10:00 - 18:00 WIB</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+                <div class="info-content">
+                    <h4>Waktu Respon</h4>
+                    <p>Maksimal 2x24 jam kerja</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-headset"></i></div>
+                <div class="info-content">
+                    <h4>Live Chat</h4>
+                    <p>Respons cepat, langsung dijawab</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Form Pengaduan -->
+    <div class="support-section">
+        <div class="section-title">
+            <i class="fa-regular fa-message"></i>
+            <span>Kirim Pengaduan / Keluhan</span>
+        </div>
+        <form id="complaintForm" class="complaint-form">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="complaintName" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="complaintEmail" placeholder="Email aktif Anda" required>
+            </div>
+            <div class="form-group">
+                <label>Nomor Pesanan (Opsional)</label>
+                <input type="text" id="orderNumber" placeholder="Contoh: ORD-12345">
+            </div>
+            <div class="form-group">
+                <label>Kategori Keluhan</label>
+                <select id="complaintCategory">
+                    <option value="Pesanan">Masalah Pesanan</option>
+                    <option value="Pembayaran">Masalah Pembayaran</option>
+                    <option value="Pengiriman">Masalah Pengiriman</option>
+                    <option value="Produk">Masalah Produk</option>
+                    <option value="Pengembalian">Pengembalian Barang</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pesan / Keluhan</label>
+                <textarea id="complaintMessage" placeholder="Tulis pesan keluhan Anda dengan jelas..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">
+                <i class="fa-regular fa-paper-plane"></i> Kirim Keluhan
+            </button>
+        </form>
+    </div>
+    
+    <!-- FAQ Singkat -->
+    <div class="support-section">
+        <div class="section-title">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>Pertanyaan Sering Diajukan</span>
+        </div>
+        
+        <div class="faq-mini-item" onclick="toggleMiniFaq(this)">
+            <div class="faq-mini-question">
+                <span>📦 Berapa lama pesanan diproses?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-mini-answer">
+                Pesanan diproses dalam 1x24 jam setelah pembayaran dikonfirmasi.
+            </div>
+        </div>
+        
+        <div class="faq-mini-item" onclick="toggleMiniFaq(this)">
+            <div class="faq-mini-question">
+                <span>💳 Apakah bisa pembayaran COD?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-mini-answer">
+                Ya, COD tersedia untuk area Jabodetabek dan kota-kota besar lainnya.
+            </div>
+        </div>
+        
+        <div class="faq-mini-item" onclick="toggleMiniFaq(this)">
+            <div class="faq-mini-question">
+                <span>🔄 Bagaimana cara mengembalikan produk?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-mini-answer">
+                Hubungi customer service kami maksimal 7 hari setelah barang diterima.
+            </div>
+        </div>
+        
+        <div class="faq-mini-item" onclick="toggleMiniFaq(this)">
+            <div class="faq-mini-question">
+                <span>⭐ Bagaimana cara mendapatkan poin?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-mini-answer">
+                Setiap pembelian Rp 10.000 akan mendapatkan 1 poin reward.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Message -->
+<div class="toast-message" id="toastMessage">✓ Pesan berhasil dikirim!</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Live Chat</h3>
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <p>Customer service kami akan segera merespon pesan Anda.</p>
+            <div style="background: #FFF4F9; border-radius: 12px; padding: 12px; margin-top: 12px;">
+                <p style="font-size: 12px; color: #7B6B74;">💬 Ketik pesan Anda di bawah ini:</p>
+                <input type="text" id="chatMessage" placeholder="Tulis pesan..." style="width:100%; padding:10px; border:1px solid #EDD8E5; border-radius:12px; margin-top:8px;">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn modal-btn-cancel" onclick="closeModal()">Batal</button>
+            <button class="modal-btn modal-btn-confirm" onclick="sendChat()">Kirim</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Toggle Mini FAQ
+function toggleMiniFaq(element) {
+    var answer = element.querySelector('.faq-mini-answer');
+    var icon = element.querySelector('.faq-mini-question i');
+    
+    answer.classList.toggle('open');
+    if(answer.classList.contains('open')) {
+        icon.style.transform = 'rotate(180deg)';
+    } else {
+        icon.style.transform = 'rotate(0deg)';
+    }
+}
+
+// Handle Complaint Form
+document.getElementById('complaintForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    var name = document.getElementById('complaintName').value;
+    var email = document.getElementById('complaintEmail').value;
+    var message = document.getElementById('complaintMessage').value;
+    
+    if(!name || !email || !message) {
+        alert('Mohon isi semua field yang diperlukan');
+        return;
+    }
+    
+    var btn = document.querySelector('.submit-btn');
+    var originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+    btn.disabled = true;
+    
+    setTimeout(function() {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        showToast('✓ Keluhan berhasil dikirim! Tim kami akan merespon dalam 2x24 jam');
+        document.getElementById('complaintForm').reset();
+    }, 1500);
+});
+
+// Show Live Chat Modal
+function showLiveChat() {
+    document.getElementById('modalTitle').innerText = 'Live Chat Customer Service';
+    document.getElementById('modalBody').innerHTML = `
+        <p>Customer service kami akan segera merespon pesan Anda.</p>
+        <div style="background: #FFF4F9; border-radius: 12px; padding: 12px; margin-top: 12px;">
+            <p style="font-size: 12px; color: #7B6B74;">💬 Ketik pesan Anda di bawah ini:</p>
+            <input type="text" id="chatMessage" placeholder="Tulis pesan..." style="width:100%; padding:10px; border:1px solid #EDD8E5; border-radius:12px; margin-top:8px;">
+        </div>
+    `;
+    document.getElementById('modalOverlay').classList.add('show');
+}
+
+// Send Chat
+function sendChat() {
+    var message = document.getElementById('chatMessage').value;
+    if(!message) {
+        alert('Mohon tulis pesan Anda');
+        return;
+    }
+    closeModal();
+    showToast('✓ Pesan terkirim! Customer service akan membalas segera');
+}
+
+// Close Modal
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+}
+
+// Show Toast
+function showToast(message) {
+    var toast = document.getElementById('toastMessage');
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    setTimeout(function() {
+        toast.style.opacity = '0';
+    }, 3000);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'base_admin.html' %}
+{% load humanize %}
+
+{% block title %}Laporan Penjualan - Admin{% endblock %}
+
+{% block page_title %}Laporan Penjualan{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="stat-card">
+            <h3>{{ total_orders|default:0 }}</h3>
+            <p>Total Pesanan</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-card" style="background: linear-gradient(135deg, #FF2D8A, #FF6FB1); color: white;">
+            <h3 style="color: white;">Rp {{ total_revenue|default:0|intcomma }}</h3>
+            <p style="color: rgba(255,255,255,0.8);">Total Pendapatan</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-card" style="background: #FFF3E0;">
+            <h3>{{ pending_orders|default:0 }}</h3>
+            <p>Pending</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-card" style="background: #E8F5E9;">
+            <h3>{{ completed_orders|default:0 }}</h3>
+            <p>Selesai</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="stat-card" style="background: #E3F2FD;">
+            <h3>{{ processing_orders|default:0 }}</h3>
+            <p>Diproses</p>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="stat-card" style="background: #FFEBEE;">
+            <h3>{{ cancelled_orders|default:0 }}</h3>
+            <p>Batal</p>
+        </div>
+    </div>
+</div>
+
+<div class="table-box">
+    <h3>Ringkasan Bulanan</h3>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Bulan</th>
+                    <th>Total Pendapatan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in monthly_data %}
+                <tr>
+                    <td>{{ data.month|date:"F Y" }}</td>
+                    <td><strong style="color: #FF2D8A;">Rp {{ data.total|intcomma }}</strong></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" style="text-align: center; padding: 30px;">
+                        <i class="fa-solid fa-chart-simple" style="font-size: 40px; color: #ccc;"></i>
+                        <p style="margin-top: 12px;">Belum ada data penjualan</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    .stat-card h3 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    .stat-card p {
+        font-size: 14px;
+        margin: 0;
+        color: #64748b;
+    }
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .col-md-3 {
+        flex: 0 0 calc(25% - 20px);
+    }
+    .col-md-6 {
+        flex: 0 0 calc(50% - 20px);
+    }
+    @media (max-width: 768px) {
+        .col-md-3, .col-md-6 {
+            flex: 0 0 100%;
+        }
+    }
+    .mb-4 { margin-bottom: 20px; }
+</style>
+{% endblock %}

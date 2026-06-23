@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Tambah Alamat</title>
+
+<style>
+
+body{
+    background:var(--bg);
+    min-height:100vh;
+    display:block; /* DIUBAH dari flex menjadi block agar bisa melebar penuh */
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:1300px; /* DIUBAH dari 650px menjadi 1300px */
+    background:var(--bg);
+    margin: 0 auto;   /* Ditambahkan agar konten tetap rapi di tengah laptop */
+}
+
+h2{
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input,textarea{
+
+    width:100%;
+    padding:15px;
+
+    border:none;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+}
+
+textarea{
+    height:120px;
+}
+
+.buttons{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:15px;
+}
+
+.cancel{
+
+    background:white;
+
+    color:#ff1493;
+
+    border:none;
+
+    padding:15px 25px;
+
+    border-radius:10px;
+
+}
+
+.save{
+
+    background:#ff1493;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 25px;
+
+    border-radius:10px;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Tambah Alamat</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Nama</label>
+<input type="text" name="nama">
+
+<label>Nomor Telepon</label>
+<input type="text" name="telepon">
+
+<label>Alamat Lengkap</label>
+<textarea name="alamat"></textarea>
+
+<label>Provinsi</label>
+<input type="text" name="provinsi">
+
+<label>Kota/Kabupaten</label>
+<input type="text" name="kota">
+
+<label>Kecamatan</label>
+<input type="text" name="kecamatan">
+
+<label>Kode Pos</label>
+<input type="text" name="kode_pos">
+
+<div class="buttons">
+
+<button
+type="reset"
+class="cancel">
+
+Batal
+
+</button>
+
+<button
+type="submit"
+class="save">
+
+Simpan
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

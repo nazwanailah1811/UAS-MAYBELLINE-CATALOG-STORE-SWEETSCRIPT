@@ -1,0 +1,113 @@
+{% extends 'base_admin.html' %}
+{% load humanize %}
+
+{% block title %}Dashboard - Admin Panel{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="stat-card">
+            <h3>{{ total_users|default:0 }}</h3>
+            <p>Total User</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-card">
+            <h3>{{ total_orders|default:0 }}</h3>
+            <p>Total Pesanan</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-card">
+            <h3>Rp {{ total_revenue|default:0|intcomma }}</h3>
+            <p>Total Pendapatan</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stat-card">
+            <h3>{{ total_admins|default:0 }}</h3>
+            <p>Total Admin</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="stat-card" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+            <h3>{{ pending_orders|default:0 }}</h3>
+            <p>Pesanan Pending</p>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="stat-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+            <h3>{{ total_favorites|default:0 }}</h3>
+            <p>Total Favorit</p>
+        </div>
+    </div>
+</div>
+
+<div class="table-box">
+    <h3>Pesanan Terbaru</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Produk</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in all_orders|slice:":5" %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>{{ order.product_name|truncatechars:30 }}</td>
+                <td>Rp {{ order.total_price|intcomma }}</td>
+                <td><span class="badge-{{ order.status|lower }}">{{ order.status }}</span></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align:center; padding:40px;">
+                    <i class="fas fa-inbox" style="font-size:40px; color:#ccc;"></i>
+                    <p>Belum ada pesanan</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    .stat-card h3 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 8px;
+    }
+    .stat-card p {
+        font-size: 14px;
+        color: #64748b;
+        margin: 0;
+    }
+    .badge-pending { background: #fef3c7; color: #d97706; padding: 4px 12px; border-radius: 50px; font-size: 12px; }
+    .badge-diproses { background: #e0f2fe; color: #0ea5e9; padding: 4px 12px; border-radius: 50px; font-size: 12px; }
+    .badge-dikirim { background: #dbeafe; color: #3b82f6; padding: 4px 12px; border-radius: 50px; font-size: 12px; }
+    .badge-selesai { background: #d1fae5; color: #059669; padding: 4px 12px; border-radius: 50px; font-size: 12px; }
+    .badge-batal { background: #fee2e2; color: #dc2626; padding: 4px 12px; border-radius: 50px; font-size: 12px; }
+</style>
+{% endblock %}

@@ -1,0 +1,558 @@
+{% extends 'base_customer.html' %}
+{% load static %}
+
+{% block title %}Pusat Bantuan - Maybelline{% endblock %}
+
+{% block extra_css %}
+<style>
+    .help-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px 22px;
+    }
+    
+    /* Header */
+    .help-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .help-header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 8px;
+    }
+    .help-header p {
+        font-size: 14px;
+        color: #7B6B74;
+    }
+    
+    /* Search Bar */
+    .search-box {
+        background: white;
+        border-radius: 50px;
+        padding: 12px 20px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        border: 1px solid #F0E6EC;
+    }
+    .search-box i {
+        color: #FF2D8A;
+        font-size: 18px;
+    }
+    .search-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 14px;
+        background: transparent;
+    }
+    .search-box input::placeholder {
+        color: #C4B0BB;
+    }
+    
+    /* Category Chips */
+    .help-categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+    .help-chip {
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-size: 13px;
+        font-weight: 600;
+        background: white;
+        border: 1px solid #F0E6EC;
+        color: #7B6B74;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .help-chip.active {
+        background: #FF2D8A;
+        color: white;
+        border-color: #FF2D8A;
+    }
+    .help-chip:hover {
+        background: #FF2D8A;
+        color: white;
+    }
+    
+    /* FAQ Accordion */
+    .faq-section {
+        background: white;
+        border-radius: 24px;
+        padding: 8px 0;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .faq-title {
+        padding: 16px 20px 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #FF2D8A;
+        border-bottom: 1px solid #F0E6EC;
+        margin-bottom: 8px;
+    }
+    .faq-item {
+        border-bottom: 1px solid #F0E6EC;
+    }
+    .faq-item:last-child {
+        border-bottom: none;
+    }
+    .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .faq-question:hover {
+        background: #FFF4F9;
+    }
+    .faq-question span {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1A0A12;
+    }
+    .faq-question i {
+        color: #FF2D8A;
+        transition: transform 0.3s;
+    }
+    .faq-answer {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    .faq-answer.open {
+        padding: 0 20px 16px;
+        max-height: 300px;
+    }
+    .faq-answer p {
+        font-size: 13px;
+        color: #7B6B74;
+        line-height: 1.6;
+    }
+    
+    /* Contact Card */
+    .contact-card {
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        border-radius: 24px;
+        padding: 24px;
+        text-align: center;
+        color: white;
+        margin-bottom: 30px;
+    }
+    .contact-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    .contact-card p {
+        font-size: 13px;
+        opacity: 0.9;
+        margin-bottom: 20px;
+    }
+    .contact-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    .contact-btn {
+        background: rgba(255,255,255,0.2);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 40px;
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .contact-btn:hover {
+        background: white;
+        color: #FF2D8A;
+        transform: translateY(-2px);
+    }
+    
+    /* Guide Links */
+    .guide-section {
+        background: white;
+        border-radius: 24px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .guide-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .guide-title i {
+        color: #FF2D8A;
+    }
+    .guide-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    @media (min-width: 600px) {
+        .guide-links {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    .guide-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        background: #FFF4F9;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    .guide-link:hover {
+        background: #FFE8F3;
+        transform: translateX(4px);
+    }
+    .guide-link i {
+        font-size: 16px;
+        color: #FF2D8A;
+    }
+    .guide-link span {
+        font-size: 12px;
+        font-weight: 500;
+        color: #1A0A12;
+    }
+    
+    /* Toast Message */
+    .toast-message {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1A0A12;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="help-container">
+    <div class="help-header">
+        <h1>Pusat Bantuan</h1>
+        <p>Ada yang bisa kami bantu? Cari jawaban di sini</p>
+    </div>
+    
+    <!-- Search Box -->
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Cari pertanyaan... (contoh: pesanan, pembayaran, pengiriman)" onkeyup="searchFAQ()">
+    </div>
+    
+    <!-- Category Chips -->
+    <div class="help-categories" id="helpCategories">
+        <button class="help-chip active" data-cat="all">Semua</button>
+        <button class="help-chip" data-cat="pesanan">Pesanan</button>
+        <button class="help-chip" data-cat="pembayaran">Pembayaran</button>
+        <button class="help-chip" data-cat="pengiriman">Pengiriman</button>
+        <button class="help-chip" data-cat="akun">Akun</button>
+        <button class="help-chip" data-cat="pengembalian">Pengembalian</button>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="faq-section" id="faqSection">
+        <div class="faq-title">Pertanyaan Umum</div>
+        
+        <!-- FAQ Pesanan -->
+        <div class="faq-item" data-cat="pesanan">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>📦 Bagaimana cara melacak pesanan saya?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Anda dapat melacak pesanan dengan cara:<br>
+                1. Masuk ke akun Anda<br>
+                2. Klik menu "Pesanan Saya"<br>
+                3. Pilih pesanan yang ingin dilacak<br>
+                4. Klik tombol "Lacak" untuk melihat status pengiriman<br><br>
+                Atau Anda bisa menggunakan nomor resi yang dikirim melalui email.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-cat="pesanan">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>📝 Apakah saya bisa membatalkan pesanan?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Ya, Anda dapat membatalkan pesanan selama status masih "Pending" atau "Diproses".<br>
+                Caranya:<br>
+                1. Buka halaman "Pesanan Saya"<br>
+                2. Klik tombol "Batalkan" pada pesanan yang ingin dibatalkan<br>
+                3. Konfirmasi pembatalan<br><br>
+                Pesanan yang sudah "Dikirim" atau "Selesai" tidak dapat dibatalkan.</p>
+            </div>
+        </div>
+        
+        <!-- FAQ Pembayaran -->
+        <div class="faq-item" data-cat="pembayaran">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>💳 Metode pembayaran apa saja yang tersedia?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Kami menerima berbagai metode pembayaran:<br>
+                ✅ Transfer Bank (BCA, Mandiri, BRI, BNI)<br>
+                ✅ E-Wallet (GoPay, OVO, Dana, LinkAja)<br>
+                ✅ Kartu Kredit (Visa, Mastercard)<br>
+                ✅ COD (Bayar di Tempat) untuk area tertentu</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-cat="pembayaran">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>⏰ Berapa lama batas waktu pembayaran?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Batas waktu pembayaran adalah 24 jam setelah pesanan dibuat. Jika melebihi batas waktu, pesanan akan otomatis dibatalkan.<br><br>
+                Untuk pembayaran COD, tidak ada batas waktu karena pembayaran dilakukan saat barang diterima.</p>
+            </div>
+        </div>
+        
+        <!-- FAQ Pengiriman -->
+        <div class="faq-item" data-cat="pengiriman">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>🚚 Berapa lama waktu pengiriman?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Waktu pengiriman tergantung lokasi Anda:<br>
+                📍 Jabodetabek: 1-2 hari kerja<br>
+                📍 Pulau Jawa: 2-3 hari kerja<br>
+                📍 Luar Pulau Jawa: 3-7 hari kerja<br><br>
+                Setelah pesanan diproses, Anda akan mendapatkan nomor resi untuk melacak pengiriman.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-cat="pengiriman">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>💰 Berapa biaya ongkos kirim?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Biaya ongkos kirim dihitung berdasarkan:<br>
+                - Berat produk<br>
+                - Lokasi tujuan<br>
+                - Kurir yang dipilih<br><br>
+                Minimal ongkos kirim Rp 15.000. Untuk pembelian di atas Rp 500.000, ongkos kirim GRATIS!</p>
+            </div>
+        </div>
+        
+        <!-- FAQ Akun -->
+        <div class="faq-item" data-cat="akun">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>🔐 Lupa password, bagaimana cara meresetnya?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Anda dapat mereset password dengan cara:<br>
+                1. Klik "Lupa Password" di halaman login<br>
+                2. Masukkan email terdaftar<br>
+                3. Ikuti instruksi yang dikirim ke email Anda<br>
+                4. Buat password baru</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-cat="akun">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>⭐ Bagaimana cara mendapatkan poin reward?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Poin reward didapatkan dari:<br>
+                ✅ Setiap pembelian (Rp 10.000 = 1 poin)<br>
+                ✅ Review produk (5 poin)<br>
+                ✅ Share produk ke media sosial (10 poin)<br>
+                ✅ Ulang tahun (50 poin)</p>
+            </div>
+        </div>
+        
+        <!-- FAQ Pengembalian -->
+        <div class="faq-item" data-cat="pengembalian">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                <span>🔄 Bagaimana cara mengembalikan produk?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Syarat pengembalian produk:<br>
+                ✅ Barang belum digunakan<br>
+                ✅ Masih dalam kemasan asli<br>
+                ✅ Maksimal 7 hari setelah barang diterima<br><br>
+                Cara mengembalikan:<br>
+                1. Hubungi customer service<br>
+                2. Sertakan foto produk dan bukti pembelian<br>
+                3. Kirim barang ke alamat yang diberikan</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact Card -->
+    <div class="contact-card">
+        <h3>Masih butuh bantuan?</h3>
+        <p>Tim customer service kami siap membantu Anda</p>
+        <div class="contact-buttons">
+            <a href="/hubungi/" class="contact-btn"><i class="fa-regular fa-envelope"></i> Kirim Pesan</a>
+            <a href="tel:+6281299887766" class="contact-btn"><i class="fa-solid fa-phone"></i> Telepon</a>
+            <a href="https://wa.me/6281299887766" target="_blank" class="contact-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+    
+    <!-- Guide Links -->
+    <div class="guide-section">
+        <div class="guide-title">
+            <i class="fa-regular fa-book"></i>
+            <span>Panduan & Tutorial</span>
+        </div>
+        <div class="guide-links">
+            <a href="#" class="guide-link" onclick="showGuide('Cara Order Pertama Kali')">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Cara Order Pertama Kali</span>
+            </a>
+            <a href="#" class="guide-link" onclick="showGuide('Cek Status Pesanan')">
+                <i class="fa-solid fa-truck"></i>
+                <span>Cek Status Pesanan</span>
+            </a>
+            <a href="#" class="guide-link" onclick="showGuide('Cara Top Up Saldo')">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Cara Top Up Saldo</span>
+            </a>
+            <a href="#" class="guide-link" onclick="showGuide('Cara Klaim Voucher')">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Cara Klaim Voucher</span>
+            </a>
+            <a href="#" class="guide-link" onclick="showGuide('Cara Lacak Pesanan')">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Cara Lacak Pesanan</span>
+            </a>
+            <a href="#" class="guide-link" onclick="showGuide('Cara Review Produk')">
+                <i class="fa-regular fa-star"></i>
+                <span>Cara Review Produk</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Message -->
+<div class="toast-message" id="toastMessage">✓ Pesan terkirim!</div>
+
+<script>
+// Toggle FAQ Answer
+function toggleAnswer(element) {
+    var answer = element.nextElementSibling;
+    var icon = element.querySelector('i');
+    
+    answer.classList.toggle('open');
+    if(answer.classList.contains('open')) {
+        icon.style.transform = 'rotate(180deg)';
+    } else {
+        icon.style.transform = 'rotate(0deg)';
+    }
+}
+
+// Search FAQ
+function searchFAQ() {
+    var searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    var faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(function(item) {
+        var question = item.querySelector('.faq-question span').innerText.toLowerCase();
+        var answer = item.querySelector('.faq-answer p').innerText.toLowerCase();
+        
+        if(question.includes(searchTerm) || answer.includes(searchTerm)) {
+            item.style.display = '';
+        } else if(searchTerm === '') {
+            item.style.display = '';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+// Filter by category
+var categoryChips = document.querySelectorAll('.help-chip');
+categoryChips.forEach(function(chip) {
+    chip.addEventListener('click', function() {
+        // Update active chip
+        categoryChips.forEach(function(c) { c.classList.remove('active'); });
+        this.classList.add('active');
+        
+        var category = this.getAttribute('data-cat');
+        var faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(function(item) {
+            if(category === 'all' || item.getAttribute('data-cat') === category) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+});
+
+// Show guide message
+function showGuide(guideName) {
+    var toast = document.getElementById('toastMessage');
+    toast.textContent = '📘 Panduan "' + guideName + '" akan segera hadir';
+    toast.style.opacity = '1';
+    setTimeout(function() {
+        toast.style.opacity = '0';
+    }, 2500);
+}
+
+// Show toast helper
+function showToast(message) {
+    var toast = document.getElementById('toastMessage');
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    setTimeout(function() {
+        toast.style.opacity = '0';
+    }, 2500);
+}
+
+// Open first FAQ item by default
+setTimeout(function() {
+    var firstFaq = document.querySelector('.faq-question');
+    if(firstFaq) {
+        var answer = firstFaq.nextElementSibling;
+        answer.classList.add('open');
+        var icon = firstFaq.querySelector('i');
+        if(icon) icon.style.transform = 'rotate(180deg)';
+    }
+}, 500);
+</script>
+{% endblock %}

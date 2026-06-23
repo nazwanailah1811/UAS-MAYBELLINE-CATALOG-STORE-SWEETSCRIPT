@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori - Maybelline</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --pink: #FF2D8A;
+            --pink-light: #FF6FB1;
+            --pink-pale: #FFE8F3;
+            --pink-bg: #FFF4F9;
+            --dark: #1A0A12;
+            --gray: #7B6B74;
+            --white: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--pink-bg); color: var(--dark); padding-bottom: 80px; }
+
+        /* HEADER */
+        .header {
+            background: white;
+            padding: 18px 22px;
+            box-shadow: 0 2px 12px rgba(255,45,138,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: var(--pink-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 15px;
+        }
+        .page-title { font-size: 18px; font-weight: 700; color: var(--dark); }
+        .header-placeholder { width: 40px; }
+
+        /* SEARCH BAR */
+        .search-wrap { padding: 16px 22px; }
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border-radius: 16px;
+            padding: 12px 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+        .search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: transparent;
+        }
+        .search-bar i { color: var(--pink); }
+        .search-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--pink);
+            border: none;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        .search-btn:hover { background: var(--pink-light); }
+
+        /* ===== KATEGORI HORIZONTAL SCROLL ===== */
+        .category-section {
+            padding: 8px 0 16px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+        /* Scrollbar kecil dan minimalis */
+        .category-section::-webkit-scrollbar {
+            height: 2px;
+        }
+        .category-section::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .category-section::-webkit-scrollbar-thumb {
+            background: var(--pink);
+            border-radius: 10px;
+        }
+        
+        .category-wrapper {
+            display: inline-flex;
+            gap: 8px;
+            padding: 0 22px;
+        }
+        
+        /* CHIP STYLE - Tanpa jumlah, simple */
+        .category-chip {
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+            border-radius: 30px;
+            padding: 8px 18px;
+            text-decoration: none;
+            transition: all 0.25s;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+        .category-chip:hover {
+            color: var(--pink);
+            background: var(--pink-pale);
+        }
+        .category-chip.active {
+            background: var(--pink);
+            color: white;
+        }
+
+        /* ===== PRODUK GRID ===== */
+        .products-section { padding: 20px 22px; }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title i { color: var(--pink); font-size: 18px; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        @media(min-width: 600px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media(min-width: 900px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            padding: 14px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(255,45,138,0.15);
+        }
+        .product-img {
+            width: 100%;
+            height: 130px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--pink-bg);
+            margin-bottom: 10px;
+        }
+        .product-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--pink);
+        }
+        .empty-products {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+        .empty-products i { font-size: 48px; opacity: 0.3; margin-bottom: 12px; display: block; }
+
+        /* ===== BOTTOM NAV ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0 14px;
+            box-shadow: 0 -4px 20px rgba(255,45,138,0.10);
+            border-radius: 20px 20px 0 0;
+            z-index: 100;
+        }
+        .bottom-nav a {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #B8A4B2;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .bottom-nav i { font-size: 22px; }
+        .bottom-nav a.active { color: var(--pink); }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <span class="page-title">Kategori</span>
+    <div class="header-placeholder"></div>
+</div>
+
+<div class="search-wrap">
+    <form method="get" action="/kategori/" style="display:flex; gap:10px;">
+        <div class="search-bar" style="flex:1;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="search" placeholder="Cari produk favoritmu..." value="{{ search_query }}">
+        </div>
+        <button type="submit" class="search-btn"><i class="fa-solid fa-search"></i></button>
+    </form>
+</div>
+
+<!-- ===== KATEGORI HORIZONTAL SCROLL - TANPA JUMLAH ===== -->
+<div class="category-section">
+    <div class="category-wrapper">
+        <!-- Tombol Semua -->
+        <a href="/kategori/" class="category-chip {% if active_filter == 'Semua' %}active{% endif %}">Semua</a>
+
+        <!-- Loop kategori dari API (tanpa jumlah produk) -->
+        {% for cat in categories %}
+        <a href="/kategori/?filter={{ cat.display }}" class="category-chip {% if active_filter == cat.display %}active{% endif %}">{{ cat.display }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ===== PRODUK ===== -->
+<div class="products-section">
+    <div class="section-title">
+        <i class="fa-solid fa-makeup"></i>
+        <span>
+            {% if active_filter != 'Semua' and active_filter %}
+                Produk {{ active_filter }}
+            {% else %}
+                Semua Produk
+            {% endif %}
+        </span>
+    </div>
+
+    {% if products %}
+    <div class="products-grid">
+        {% for product in products %}
+        <a href="/detail/{{ product.id }}/" class="product-card">
+            <img src="{{ product.image_link }}" class="product-img" alt="{{ product.name }}" onerror="this.src='https://via.placeholder.com/200/FFE8F3/FF2D8A?text=No+Image'">
+            <div class="product-name">{{ product.name|truncatechars:35 }}</div>
+            <div class="product-price">{{ product.price_rupiah }}</div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-products">
+        <i class="fa-regular fa-face-frown"></i>
+        <p>Produk tidak ditemukan</p>
+        <p style="font-size: 12px; margin-top: 8px;">Coba kata kunci lain</p>
+    </div>
+    {% endif %}
+</div>
+
+<nav class="bottom-nav">
+    <a href="/"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+    <a href="/kategori/" class="active"><i class="fa-solid fa-table-cells"></i><span>Kategori</span></a>
+    <a href="/favorite/"><i class="fa-regular fa-heart"></i><span>Favorit</span></a>
+    <a href="/keranjang/"><i class="fa-solid fa-bag-shopping"></i><span>Keranjang</span></a>
+    <a href="/account/"><i class="fa-regular fa-user"></i><span>Akun</span></a>
+</nav>
+
+</body>
+</html>

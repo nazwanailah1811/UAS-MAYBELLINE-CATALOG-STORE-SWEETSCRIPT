@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alamat Pengiriman --- Maybelline</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --pink: #FF2D8A;
+            --pink-light: #FF6FB1;
+            --pink-pale: #FFE8F3;
+            --pink-bg: #FFF4F9;
+            --dark: #1A0A12;
+            --gray: #7B6B74;
+            --white: #FFFFFF;
+            --shadow: 0 8px 30px rgba(255,45,138,0.10);
+            --radius: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--pink-bg); color: var(--dark); min-height: 100vh; }
+
+        .header {
+            background: white;
+            padding: 18px 22px;
+            box-shadow: 0 2px 12px rgba(255,45,138,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: var(--pink-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover { background: var(--pink); color: white; }
+
+        .page-title { font-size: 17px; font-weight: 700; }
+        .empty-space { width: 60px; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 20px 22px 100px; }
+
+        .section-title {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .section-title h3 { font-size: 16px; font-weight: 700; }
+
+        .section-title .badge {
+            background: var(--pink-pale);
+            color: var(--pink);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* EMPTY STATE */
+        .empty-address {
+            text-align: center;
+            padding: 50px 30px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .empty-address .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--pink-pale);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .empty-address .empty-icon i {
+            font-size: 36px;
+            color: var(--pink);
+        }
+
+        .empty-address h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .empty-address p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+
+        /* TOMBOL TAMBAH ALAMAT */
+        .add-address-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 4px;
+            width: 100%;
+        }
+
+        .add-address-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            border: 2px dashed var(--pink);
+            color: var(--pink);
+            padding: 12px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            box-shadow: 0 2px 8px rgba(255,45,138,0.06);
+        }
+
+        .add-address-btn:hover {
+            background: var(--pink);
+            color: white;
+            border: 2px solid var(--pink);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,45,138,0.25);
+        }
+
+        .add-address-btn i {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .add-address-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        /* ADDRESS CARD */
+        .address-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.25s;
+        }
+
+        .address-card:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(255,45,138,0.15); }
+        .address-card.selected { border-color: var(--pink); background: linear-gradient(135deg, var(--white), var(--pink-pale)); }
+
+        .card-radio {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 22px;
+            height: 22px;
+            accent-color: var(--pink);
+            cursor: pointer;
+        }
+
+        .address-label {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 4px 12px;
+            background: var(--pink-pale);
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .address-label i { margin-right: 6px; color: var(--pink); font-size: 12px; }
+
+        .address-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .address-detail {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-top: 10px;
+            padding-left: 8px;
+            border-left: 3px solid var(--pink-pale);
+        }
+
+        .address-detail i { width: 20px; color: var(--pink); margin-right: 6px; font-size: 12px; }
+
+        .delete-address-btn {
+            position: absolute;
+            bottom: 18px;
+            right: 80px;
+            background: #FFEBEE;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #dc2626;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .delete-address-btn:hover { background: #dc2626; color: white; }
+
+        .edit-address-btn {
+            position: absolute;
+            bottom: 18px;
+            right: 18px;
+            background: var(--pink-pale);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--pink);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .edit-address-btn:hover { background: var(--pink); color: white; }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--pink), var(--pink-light));
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255,45,138,0.40); }
+        .submit-btn:disabled { background: #D4C5CE; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* TOAST */
+        .toast-notification {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1A0A12;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 1100;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .address-card { animation: fadeInUp 0.3s ease forwards; }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0 14px;
+            box-shadow: 0 -4px 20px rgba(255,45,138,0.10);
+            border-radius: 20px 20px 0 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #B8A4B2;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: var(--pink); }
+
+        @media (max-width: 480px) {
+            .add-address-btn {
+                padding: 10px 24px;
+                font-size: 13px;
+                min-width: 160px;
+            }
+            .empty-address {
+                padding: 30px 20px;
+            }
+            .empty-address .empty-icon {
+                width: 60px;
+                height: 60px;
+            }
+            .empty-address .empty-icon i {
+                font-size: 28px;
+            }
+            .delete-address-btn {
+                right: 70px;
+                font-size: 10px;
+                padding: 4px 10px;
+            }
+            .edit-address-btn {
+                font-size: 10px;
+                padding: 4px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/checkout/" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <span class="page-title">Alamat Pengiriman</span>
+    <div class="empty-space"></div>
+</div>
+
+<div class="container">
+    <form method="POST" id="addressForm" action="/alamat-pengiriman/">
+        {% csrf_token %}
+
+        <div class="section-title">
+            <h3><i class="fa-solid fa-location-dot" style="color: var(--pink); margin-right: 8px;"></i> Alamat Tersimpan</h3>
+            <span class="badge" id="addressCount">{{ daftar_alamat|length }} Alamat</span>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 🔹 KONDISI: Jika belum ada alamat, tampilkan EMPTY STATE      -->
+        <!-- ============================================================ -->
+        {% if not daftar_alamat %}
+        <div class="empty-address">
+            <div class="empty-icon">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3>Belum Ada Alamat</h3>
+            <p>Tambahkan alamat pengiriman Anda terlebih dahulu</p>
+            <div class="add-address-wrapper">
+                <a href="/tambah-alamat/" class="add-address-btn">
+                    <i class="fa-solid fa-plus"></i> Tambah Alamat
+                </a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 🔹 KONDISI: Jika sudah ada alamat, tampilkan daftar            -->
+        <!-- ============================================================ -->
+        {% else %}
+
+        {% for alamat in daftar_alamat %}
+        <div class="address-card {% if forloop.first %}selected{% endif %}" id="card_{{ forloop.counter0 }}" onclick="selectAddress({{ forloop.counter0 }})">
+            <input type="radio" name="alamat_terpilih" value="{{ forloop.counter0 }}" id="radio_{{ forloop.counter0 }}" class="card-radio" {% if forloop.first %}checked{% endif %}>
+            <div class="address-label">
+                <i class="fa-solid fa-home"></i> {{ alamat.nama|default:"Alamat" }}
+                {% if forloop.first %}
+                <span class="address-tag">Utama</span>
+                {% endif %}
+            </div>
+            <div class="address-detail">
+                <i class="fa-solid fa-location-dot"></i> {{ alamat.alamat }}<br>
+                <i class="fa-regular fa-building"></i> Kec. {{ alamat.kecamatan }}, Kota {{ alamat.kota }}<br>
+                <i class="fa-solid fa-map-pin"></i> {{ alamat.provinsi }} - {{ alamat.kode_pos }}<br>
+                <i class="fa-solid fa-phone"></i> Telp: {{ alamat.telepon }}
+            </div>
+            <button type="button" class="delete-address-btn" onclick="event.stopPropagation(); deleteAddress({{ forloop.counter0 }})">
+                <i class="fa-solid fa-trash"></i> Hapus
+            </button>
+            <button type="button" class="edit-address-btn" onclick="event.stopPropagation(); openEditModal({{ forloop.counter0 }})">
+                <i class="fa-solid fa-pen"></i> Edit
+            </button>
+        </div>
+        {% endfor %}
+
+        <!-- TOMBOL TAMBAH ALAMAT BARU -->
+        <div class="add-address-wrapper">
+            <a href="/tambah-alamat/" class="add-address-btn">
+                <i class="fa-solid fa-plus"></i> Tambah Alamat Baru
+            </a>
+        </div>
+
+        <!-- Tombol Gunakan Alamat -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+            <i class="fa-solid fa-check-circle"></i> Gunakan Alamat Ini
+        </button>
+
+        {% endif %}
+    </form>
+</div>
+
+<!-- ===== MODAL EDIT ALAMAT ===== -->
+<div class="modal-overlay" id="editModal" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:white; width:90%; max-width:500px; border-radius:24px; max-height:90vh; overflow-y:auto;">
+        <div style="padding:20px 24px; border-bottom:1px solid var(--pink-pale); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:18px; font-weight:700;"><i class="fa-solid fa-pen"></i> Edit Alamat</h3>
+            <button onclick="closeEditModal()" style="background:none; border:none; font-size:24px; cursor:pointer; color:var(--gray);">&times;</button>
+        </div>
+        <div style="padding:24px;">
+            <input type="hidden" id="editIndex">
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;"><i class="fa-solid fa-tag"></i> Label Alamat</label>
+                <input type="text" id="editNama" style="width:100%; padding:12px 14px; border:1.5px solid #EDE0E8; border-radius:12px; font-family:inherit; font-size:14px;">
+            </div>
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;"><i class="fa-solid fa-phone"></i> Nomor Telepon</label>
+                <input type="text" id="editTelepon" style="width:100%; padding:12px 14px; border:1.5px solid #EDE0E8; border-radius:12px; font-family:inherit; font-size:14px;">
+            </div>
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;"><i class="fa-solid fa-location-dot"></i> Alamat Lengkap</label>
+                <textarea id="editAlamat" style="width:100%; padding:12px 14px; border:1.5px solid #EDE0E8; border-radius:12px; font-family:inherit; font-size:14px; resize:vertical; min-height:60px;"></textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;"><i class="fa-solid fa-map-pin"></i> Provinsi</label>
+                    <input type="text" id="editProvinsi" style="width:100%; padding:12px 14px; border:1.5px solid #EDE0E8; border-radius:12px; font-family:inherit; font-size:14px;">
+                </div>
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;"><i class="fa-solid fa-city"></i> Kota</label>
+                    <input type="text" id="editKota" style="width:100%; padding:12px 14px; border:1.5px solid #EDE0E8; border-radius:12px; font-family:inherit; font-size:14px;">
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;"><i class="fa-regular fa-building"></i> Kecamatan</label>
+                    <input type="text" id="editKecamatan" style="width:100%; padding:12px 14px; border:1.5px solid #EDE0E8; border-radius:12px; font-family:inherit; font-size:14px;">
+                </div>
+                <div style="margin-bottom:16px;">
+                    <label style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;"><i class="fa-solid fa-mail-bulk"></i> Kode Pos</label>
+                    <input type="text" id="editKodePos" style="width:100%; padding:12px 14px; border:1.5px solid #EDE0E8; border-radius:12px; font-family:inherit; font-size:14px;">
+                </div>
+            </div>
+        </div>
+        <div style="padding:16px 24px 24px; display:flex; gap:12px;">
+            <button onclick="closeEditModal()" style="flex:1; padding:12px; border:1.5px solid var(--pink-pale); background:white; border-radius:14px; font-weight:600; cursor:pointer;">Batal</button>
+            <button onclick="saveAddressEdit()" style="flex:1; padding:12px; background:var(--pink); border:none; border-radius:14px; font-weight:700; color:white; cursor:pointer;">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast-notification" id="toast">
+    <i class="fa-solid fa-check-circle" style="margin-right:8px;"></i>
+    <span id="toastMessage">Alamat berhasil diperbarui</span>
+</div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav">
+    <a href="/" class="nav-item"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+    <a href="/kategori/" class="nav-item"><i class="fa-solid fa-table-cells"></i><span>Kategori</span></a>
+    <a href="/favorite/" class="nav-item"><i class="fa-regular fa-heart"></i><span>Favorit</span></a>
+    <a href="/keranjang/" class="nav-item"><i class="fa-solid fa-bag-shopping"></i><span>Keranjang</span></a>
+    <a href="/account/" class="nav-item active"><i class="fa-regular fa-user"></i><span>Akun</span></a>
+</nav>
+
+<script>
+// ===== PILIH ALAMAT =====
+function selectAddress(index) {
+    document.querySelectorAll('.address-card').forEach(function(card, i) {
+        card.classList.remove('selected');
+        var radio = document.getElementById('radio_' + i);
+        if (radio) radio.checked = false;
+    });
+
+    var selectedCard = document.getElementById('card_' + index);
+    var selectedRadio = document.getElementById('radio_' + index);
+    if (selectedCard) selectedCard.classList.add('selected');
+    if (selectedRadio) selectedRadio.checked = true;
+}
+
+// ===== HAPUS ALAMAT =====
+function deleteAddress(index) {
+    if (confirm('⚠️ Yakin ingin menghapus alamat ini?')) {
+        fetch('/hapus-alamat/' + index + '/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.success) {
+                location.reload();
+            } else {
+                showToast('❌ Gagal menghapus alamat');
+            }
+        })
+        .catch(function() {
+            location.reload();
+        });
+    }
+}
+
+// ===== EDIT ALAMAT =====
+function openEditModal(index) {
+    var card = document.getElementById('card_' + index);
+    if (!card) return;
+
+    var label = card.querySelector('.address-label');
+    var detail = card.querySelector('.address-detail');
+
+    var nama = label ? label.textContent.trim().replace('Utama', '').trim() : '';
+    var lines = detail ? detail.innerHTML.split('<br>') : [];
+
+    document.getElementById('editIndex').value = index;
+    document.getElementById('editNama').value = nama;
+
+    for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].replace(/<[^>]*>/g, '').trim();
+        if (line.includes('Telp:')) {
+            document.getElementById('editTelepon').value = line.replace('Telp:', '').trim();
+        } else if (line.includes('Kec.')) {
+            var match = line.match(/Kec\.\s*(.*?),\s*Kota\s*(.*)/);
+            if (match) {
+                document.getElementById('editKecamatan').value = match[1].trim();
+                document.getElementById('editKota').value = match[2].trim();
+            }
+        } else if (line.includes('Kalimantan') || line.includes(' - ')) {
+            var parts = line.split(' - ');
+            if (parts.length === 2) {
+                document.getElementById('editProvinsi').value = parts[0].trim();
+                document.getElementById('editKodePos').value = parts[1].trim();
+            }
+        } else if (!line.includes('Telp:') && !line.includes('Kec.') && !line.includes(' - ')) {
+            document.getElementById('editAlamat').value = line;
+        }
+    }
+
+    document.getElementById('editModal').style.display = 'flex';
+}
+
+function closeEditModal() {
+    document.getElementById('editModal').style.display = 'none';
+}
+
+function saveAddressEdit() {
+    var index = document.getElementById('editIndex').value;
+    var data = {
+        nama: document.getElementById('editNama').value,
+        telepon: document.getElementById('editTelepon').value,
+        alamat: document.getElementById('editAlamat').value,
+        provinsi: document.getElementById('editProvinsi').value,
+        kota: document.getElementById('editKota').value,
+        kecamatan: document.getElementById('editKecamatan').value,
+        kode_pos: document.getElementById('editKodePos').value
+    };
+
+    fetch('/edit-alamat/' + index + '/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(function(response) { return response.json(); })
+    .then(function(data) {
+        if (data.success) {
+            closeEditModal();
+            showToast('✅ Alamat berhasil diperbarui!');
+            location.reload();
+        } else {
+            showToast('❌ Gagal memperbarui alamat');
+        }
+    })
+    .catch(function() {
+        location.reload();
+    });
+}
+
+// ===== TOAST =====
+function showToast(message) {
+    var toast = document.getElementById('toast');
+    var toastMsg = document.getElementById('toastMessage');
+    toastMsg.innerText = message;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2500);
+}
+
+// ===== GET COOKIE =====
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+// ===== RADIO CHANGE =====
+document.querySelectorAll('.card-radio').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+        var card = this.closest('.address-card');
+        if (this.checked) {
+            document.querySelectorAll('.address-card').forEach(function(c) { c.classList.remove('selected'); });
+            card.classList.add('selected');
+        }
+    });
+});
+
+// ===== UPDATE COUNT =====
+document.addEventListener('DOMContentLoaded', function() {
+    var count = document.querySelectorAll('.address-card').length;
+    var badge = document.querySelector('.badge');
+    if (badge) {
+        badge.textContent = count + ' Alamat';
+    }
+});
+</script>
+
+</body>
+</html>

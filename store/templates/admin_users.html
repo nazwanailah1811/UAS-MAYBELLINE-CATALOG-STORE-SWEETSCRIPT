@@ -1,0 +1,162 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}Kelola User - Admin{% endblock %}
+
+{% block page_title %}Kelola User{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h3><i class="fa-solid fa-users" style="color: #FF2D8A;"></i> Daftar User</h3>
+    <span style="font-size: 14px; color: #64748b;">Total: {{ users|length }} User</span>
+</div>
+
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td><strong>{{ user.username }}</strong></td>
+                <td>{{ user.email }}</td>
+                <td>
+                    {% if user.is_staff %}
+                        <span class="badge-admin"><i class="fa-solid fa-crown"></i> Admin</span>
+                    {% else %}
+                        <span class="badge-customer"><i class="fa-solid fa-user"></i> Customer</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if user.is_active %}
+                        <span style="color: #00C853;">✓ Aktif</span>
+                    {% else %}
+                        <span style="color: #F44336;">✗ Nonaktif</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/dashboard-admin/users/edit/{{ user.id }}/" class="btn-edit">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                    <!-- ✅ TOMBOL HAPUS DENGAN ONCLICK LANGSUNG -->
+                    <button onclick="deleteUser('{{ user.id }}', '{{ user.username }}')" class="btn-delete">
+                        <i class="fa-solid fa-trash"></i> Hapus
+                    </button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-users" style="font-size: 40px; color: #ccc;"></i>
+                    <p style="margin-top: 12px;">Belum ada user</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .btn-edit {
+        background: #FF2D8A;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 12px;
+        margin-right: 8px;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+    }
+    .btn-edit:hover { opacity: 0.8; }
+    .btn-delete {
+        background: #F44336;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 12px;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+    }
+    .btn-delete:hover { opacity: 0.8; }
+    .badge-admin {
+        background: #FFE8F3;
+        color: #FF2D8A;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+    .badge-customer {
+        background: #E8F5E9;
+        color: #00C853;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+</style>
+
+<script>
+function deleteUser(userId, username) {
+    // Konfirmasi penghapusan
+    if (!confirm('⚠️ Yakin ingin menghapus user "' + username + '" ?\nTindakan ini tidak dapat dibatalkan!')) {
+        return;
+    }
+    
+    // Kirim request DELETE via fetch
+    fetch('/dashboard-admin/users/delete/' + userId + '/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: 'user_id=' + userId
+    })
+    .then(response => {
+        if (response.redirected) {
+            // Jika redirect, ikuti redirect
+            window.location.href = response.url;
+        } else {
+            return response.json();
+        }
+    })
+    .then(data => {
+        if (data && data.status === 'success') {
+            alert('✅ User berhasil dihapus!');
+            location.reload();
+        } else if (data && data.status === 'error') {
+            alert('❌ ' + data.message);
+        }
+    })
+    .catch(error => {
+        // Jika error, reload halaman (kemungkinan sudah terhapus)
+        location.reload();
+    });
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+{% endblock %}

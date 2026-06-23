@@ -1,0 +1,586 @@
+<style>
+    /* SIDEBAR CONTAINER */
+    .sidebar-container {
+        position: fixed;
+        top: 0;
+        left: -380px;
+        width: 320px;
+        height: 100%;
+        z-index: 9999;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-container.open {
+        left: 0;
+    }
+
+    /* OVERLAY */
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        z-index: 9998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+    }
+
+    .sidebar-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* SIDEBAR MAIN */
+    .sidebar {
+        width: 100%;
+        height: 100%;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        border-radius: 0 28px 28px 0;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+        position: relative;
+        overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+        background: #FFE8F3;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #FF2D8A;
+        border-radius: 4px;
+    }
+
+    /* CLOSE BUTTON */
+    .close-sidebar {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 32px;
+        height: 32px;
+        background: rgba(255, 45, 138, 0.1);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        z-index: 10;
+    }
+
+    .close-sidebar i {
+        font-size: 16px;
+        color: #FF2D8A;
+    }
+
+    .close-sidebar:hover {
+        background: #FF2D8A;
+        transform: rotate(90deg);
+    }
+
+    .close-sidebar:hover i {
+        color: white;
+    }
+
+    /* HEADER */
+    .sidebar-header {
+        background: linear-gradient(135deg, #FF2D8A 0%, #FF6FB1 30%, #FF8DC7 70%, #FFD6EC 100%);
+        padding: 35px 20px 25px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 0 0 32px 32px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .wave-bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 40px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25' fill='%23FFFFFF'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+        background-size: 1200px 40px;
+        animation: wave 15s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes wave {
+        0% { background-position-x: 0; }
+        100% { background-position-x: 1200px; }
+    }
+
+    /* AVATAR */
+    .avatar-wrapper {
+        position: relative;
+        width: 65px;
+        flex-shrink: 0;
+        z-index: 2;
+    }
+
+    .avatar {
+        width: 65px;
+        height: 65px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        transition: transform 0.3s;
+    }
+
+    .avatar:hover {
+        transform: scale(1.05);
+    }
+
+    .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* USER INFO */
+    .user-info {
+        flex: 1;
+        overflow: hidden;
+        z-index: 2;
+    }
+    
+    .user-info h4 {
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-info p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .member-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 4px 10px;
+        border-radius: 40px;
+        font-size: 10px;
+        font-weight: 600;
+        color: white;
+        width: fit-content;
+    }
+
+    /* MENU LIST */
+    .sidebar-menu {
+        flex: 1;
+        padding: 16px 16px;
+    }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        margin-bottom: 4px;
+        border-radius: 14px;
+        color: #4F3E48;
+        text-decoration: none;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .menu-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #FFE8F3, transparent);
+        transition: width 0.3s;
+        z-index: 0;
+    }
+
+    .menu-item:hover::before {
+        width: 100%;
+    }
+
+    .menu-icon {
+        width: 36px;
+        height: 36px;
+        background: #FFE8F3;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        position: relative;
+        z-index: 1;
+    }
+
+    .menu-icon i {
+        font-size: 16px;
+        color: #FF2D8A;
+    }
+
+    .menu-item:hover .menu-icon {
+        background: #FF2D8A;
+        transform: scale(1.05);
+    }
+
+    .menu-item:hover .menu-icon i {
+        color: white;
+    }
+
+    .menu-content {
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .menu-title {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1A0A12;
+        margin-bottom: 2px;
+    }
+
+    .menu-desc {
+        display: block;
+        font-size: 10px;
+        color: #7B6B74;
+    }
+
+    .menu-arrow {
+        opacity: 0;
+        transform: translateX(-5px);
+        transition: all 0.3s;
+        position: relative;
+        z-index: 1;
+    }
+
+    .menu-item:hover .menu-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .menu-arrow i {
+        font-size: 11px;
+        color: #FF2D8A;
+    }
+
+    .menu-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #FFE8F3, transparent);
+        margin: 12px 0;
+    }
+
+    /* MENU LOGOUT STYLES */
+    .menu-item.logout .menu-icon {
+        background: #FFF0F0;
+    }
+
+    .menu-item.logout .menu-icon i {
+        color: #E85D5D;
+    }
+
+    .menu-item.logout:hover .menu-icon {
+        background: #E85D5D;
+    }
+
+    .menu-item.logout:hover .menu-icon i {
+        color: white;
+    }
+
+    /* MENU LOGIN STYLES */
+    .menu-item.login .menu-icon {
+        background: #FF2D8A;
+    }
+
+    .menu-item.login .menu-icon i {
+        color: white;
+    }
+
+    .menu-item.login:hover .menu-icon {
+        background: #E85D5D;
+    }
+
+    /* FOOTER */
+    .sidebar-footer {
+        padding: 16px 20px 24px;
+        text-align: center;
+        border-top: 1px solid #FFE8F3;
+        flex-shrink: 0;
+    }
+
+    .sidebar-footer p {
+        font-size: 11px;
+        font-weight: 600;
+        color: #FF2D8A;
+        margin-bottom: 4px;
+    }
+
+    .sidebar-footer span {
+        font-size: 10px;
+        color: #7B6B74;
+    }
+
+    /* Hide/Show menus */
+    #logoutMenu {
+        display: flex;
+    }
+
+    #loginMenu {
+        display: none;
+    }
+</style>
+
+<div class="sidebar-container" id="sidebarContainer">
+    <div class="sidebar">
+        <button class="close-sidebar" id="closeSidebarBtn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="sidebar-header">
+            <div class="wave-bg"></div>
+            <div class="avatar-wrapper">
+                <div class="avatar" id="sidebarAvatar">
+                    <img id="sidebarAvatarImg" src="https://ui-avatars.com/api/?background=ffffff&color=FF2D8A&name=U" alt="Avatar">
+                </div>
+            </div>
+            <div class="user-info">
+                <h4 id="sidebarUserName">User</h4>
+                <p id="sidebarUserEmail">
+                    <i class="fa-regular fa-envelope"></i> 
+                    <span id="sidebarUserEmailText">user@gmail.com</span>
+                </p>
+                <div class="member-badge" id="sidebarMemberBadge">
+                    <i class="fa-solid fa-heart"></i> Member Silver
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="/" class="menu-item">
+                <div class="menu-icon"><i class="fa-solid fa-house"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Beranda</span>
+                    <span class="menu-desc">Halaman utama</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="/pesanan/" class="menu-item">
+                <div class="menu-icon"><i class="fa-solid fa-receipt"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Pesanan Saya</span>
+                    <span class="menu-desc">Lihat riwayat pesanan</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="/account/" class="menu-item">
+                <div class="menu-icon"><i class="fa-regular fa-user"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Profil Saya</span>
+                    <span class="menu-desc">Kelola data diri</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="/alamat-pengiriman/" class="menu-item">
+                <div class="menu-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Alamat Saya</span>
+                    <span class="menu-desc">Kelola alamat pengiriman</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <div class="menu-divider"></div>
+
+            <a href="/hubungi/" class="menu-item">
+                <div class="menu-icon"><i class="fa-regular fa-headset"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Hubungi Kami</span>
+                    <span class="menu-desc">Customer service 24/7</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="/pengaturan/" class="menu-item">
+                <div class="menu-icon"><i class="fa-solid fa-sliders"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Pengaturan</span>
+                    <span class="menu-desc">Atur preferensi aplikasi</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="/bantuan/" class="menu-item">
+                <div class="menu-icon"><i class="fa-regular fa-circle-question"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Pusat Bantuan</span>
+                    <span class="menu-desc">FAQ dan bantuan</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <a href="/tentang/" class="menu-item">
+                <div class="menu-icon"><i class="fa-solid fa-circle-info"></i></div>
+                <div class="menu-content">
+                    <span class="menu-title">Tentang Aplikasi</span>
+                    <span class="menu-desc">Versi dan informasi aplikasi</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <div class="menu-divider"></div>
+
+            <!-- MENU LOGOUT (untuk user yang sudah login) -->
+            <a href="/logout/" class="menu-item logout" id="logoutMenu" style="background:#FFF0F0; border-radius:14px;">
+                <div class="menu-icon" style="background:#FFF0F0;">
+                    <i class="fa-solid fa-arrow-right-from-bracket" style="color:#E85D5D;"></i>
+                </div>
+                <div class="menu-content">
+                    <span class="menu-title" style="color:#E85D5D;">Log Out</span>
+                    <span class="menu-desc">Keluar dari akun</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right" style="color:#E85D5D;"></i></div>
+            </a>
+
+            <!-- MENU LOGIN (untuk user yang belum login) - Default hidden -->
+            <a href="/login/" class="menu-item login" id="loginMenu" style="background:#FFE8F3; border-radius:14px; display:none;">
+                <div class="menu-icon" style="background:#FF2D8A;">
+                    <i class="fa-solid fa-arrow-right-to-bracket" style="color:white;"></i>
+                </div>
+                <div class="menu-content">
+                    <span class="menu-title" style="color:#FF2D8A;">Login</span>
+                    <span class="menu-desc">Masuk ke akun Anda</span>
+                </div>
+                <div class="menu-arrow"><i class="fa-solid fa-chevron-right" style="color:#FF2D8A;"></i></div>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>Maybelline New York</p>
+            <span>© 2024 • v2.0.0</span>
+        </div>
+    </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script>
+function updateSidebarProfile() {
+    fetch('/api/user-profile/')
+        .then(function(response) {
+            if (response.ok) {
+                return response.json();
+            }
+            throw new Error('Not logged in');
+        })
+        .then(function(data) {
+            // USER LOGIN - TAMPILKAN DATA USER
+            var userNameEl = document.getElementById('sidebarUserName');
+            if (userNameEl) userNameEl.innerText = data.username || 'User';
+            
+            var userEmailEl = document.getElementById('sidebarUserEmailText');
+            if (userEmailEl) userEmailEl.innerText = data.email || 'user@gmail.com';
+            
+            var avatarImg = document.getElementById('sidebarAvatarImg');
+            if (avatarImg && data.avatar) {
+                avatarImg.src = data.avatar;
+            } else if (avatarImg && data.username) {
+                avatarImg.src = 'https://ui-avatars.com/api/?background=ffffff&color=FF2D8A&name=' + data.username.slice(0,2).toUpperCase();
+            }
+            
+            var memberBadge = document.getElementById('sidebarMemberBadge');
+            var points = data.points || 50;
+            if (memberBadge) {
+                if (points >= 500) {
+                    memberBadge.innerHTML = '<i class="fa-solid fa-crown"></i> Member Platinum';
+                } else if (points >= 200) {
+                    memberBadge.innerHTML = '<i class="fa-solid fa-gem"></i> Member Gold';
+                } else if (points >= 50) {
+                    memberBadge.innerHTML = '<i class="fa-solid fa-heart"></i> Member Silver';
+                } else {
+                    memberBadge.innerHTML = '<i class="fa-solid fa-seedling"></i> Member Bronze';
+                }
+            }
+
+            // TAMPILKAN MENU LOGOUT, SEMBUNYIKAN MENU LOGIN
+            var logoutMenu = document.getElementById('logoutMenu');
+            if (logoutMenu) {
+                logoutMenu.style.display = 'flex';
+            }
+            
+            var loginMenu = document.getElementById('loginMenu');
+            if (loginMenu) {
+                loginMenu.style.display = 'none';
+            }
+        })
+        .catch(function(error) {
+            // USER BELUM LOGIN - TAMPILKAN GUEST
+            var userNameEl = document.getElementById('sidebarUserName');
+            if (userNameEl) userNameEl.innerText = 'Guest';
+            
+            var userEmailEl = document.getElementById('sidebarUserEmailText');
+            if (userEmailEl) userEmailEl.innerText = 'guest@gmail.com';
+            
+            var avatarImg = document.getElementById('sidebarAvatarImg');
+            if (avatarImg) {
+                avatarImg.src = 'https://ui-avatars.com/api/?background=ffffff&color=FF2D8A&name=G';
+            }
+            
+            var memberBadge = document.getElementById('sidebarMemberBadge');
+            if (memberBadge) {
+                memberBadge.innerHTML = '<i class="fa-solid fa-user"></i> Guest';
+            }
+            
+            // SEMBUNYIKAN MENU LOGOUT, TAMPILKAN MENU LOGIN
+            var logoutMenu = document.getElementById('logoutMenu');
+            if (logoutMenu) {
+                logoutMenu.style.display = 'none';
+            }
+            
+            var loginMenu = document.getElementById('loginMenu');
+            if (loginMenu) {
+                loginMenu.style.display = 'flex';
+            }
+        });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateSidebarProfile();
+});
+</script>

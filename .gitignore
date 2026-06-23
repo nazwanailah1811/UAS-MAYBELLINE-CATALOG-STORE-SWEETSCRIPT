@@ -1,0 +1,35 @@
+# Environment Variables
+.env
+
+# Python Cache
+_pycache_/
+*.py[cod]
+*$py.class
+
+# Django Database
+db.sqlite3
+
+# VS Code
+.vscode/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Static cache
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+
+# Migrations Cache
+**/_pycache_/
+
+# Build
+build/
+dist/

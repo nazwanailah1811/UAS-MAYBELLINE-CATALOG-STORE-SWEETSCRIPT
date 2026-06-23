@@ -1,0 +1,78 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}Kelola Kategori - Admin{% endblock %}
+
+{% block page_title %}Kelola Kategori{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h3><i class="fa-solid fa-tags" style="color: #FF2D8A;"></i> Daftar Kategori</h3>
+    <button onclick="document.getElementById('addCategoryForm').style.display='block'" 
+            style="background: #FF2D8A; color: white; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 600;">
+        <i class="fa-solid fa-plus"></i> Tambah Kategori
+    </button>
+</div>
+
+<!-- Form Tambah Kategori -->
+<div id="addCategoryForm" style="display: none; background: #FFF4F9; padding: 20px; border-radius: 16px; margin-bottom: 20px;">
+    <form method="POST">
+        {% csrf_token %}
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div>
+                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Nama Kategori</label>
+                <input type="text" name="name" placeholder="Contoh: Foundation" required style="width: 100%; padding: 10px; border: 1px solid #EDD8E5; border-radius: 10px;">
+            </div>
+            <div>
+                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">API Name</label>
+                <input type="text" name="api_name" placeholder="Contoh: foundation" required style="width: 100%; padding: 10px; border: 1px solid #EDD8E5; border-radius: 10px;">
+            </div>
+        </div>
+        <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <button type="submit" style="background: #FF2D8A; color: white; border: none; padding: 10px 24px; border-radius: 10px; cursor: pointer; font-weight: 600;">Simpan</button>
+            <button type="button" onclick="document.getElementById('addCategoryForm').style.display='none'" style="background: #E5E7EB; border: none; padding: 10px 24px; border-radius: 10px; cursor: pointer; font-weight: 600;">Batal</button>
+        </div>
+    </form>
+</div>
+
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama Kategori</th>
+                <th>API Name</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+            <tr>
+                <td>{{ category.id }}</td>
+                <td><strong>{{ category.name }}</strong></td>
+                <td>{{ category.api_name }}</td>
+                <td>
+                    {% if category.is_active %}
+                        <span style="color: #00C853;">✓ Aktif</span>
+                    {% else %}
+                        <span style="color: #F44336;">✗ Nonaktif</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/admin/categories/delete/{{ category.id }}/" class="btn-delete" onclick="return confirm('Hapus kategori ini?')">
+                        <i class="fa-solid fa-trash"></i> Hapus
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-tags" style="font-size: 40px; color: #ccc;"></i>
+                    <p style="margin-top: 12px;">Belum ada kategori</p>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

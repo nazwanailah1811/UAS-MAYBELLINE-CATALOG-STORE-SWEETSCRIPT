@@ -1,0 +1,596 @@
+{% extends 'base_customer.html' %}
+{% load static %}
+
+{% block title %}Tentang Aplikasi - Maybelline{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px 22px;
+    }
+    
+    /* Header */
+    .about-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .about-header .logo-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+    }
+    .about-header .logo-icon i {
+        font-size: 40px;
+        color: white;
+    }
+    .about-header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 8px;
+    }
+    .about-header p {
+        font-size: 14px;
+        color: #7B6B74;
+    }
+    .version-badge {
+        display: inline-block;
+        background: #FFE8F3;
+        padding: 4px 16px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #FF2D8A;
+        margin-top: 12px;
+    }
+    
+    /* Info Cards */
+    .info-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+    @media (min-width: 600px) {
+        .info-cards {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+    .info-card {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        transition: all 0.3s;
+    }
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(255,45,138,0.15);
+    }
+    .info-card i {
+        font-size: 28px;
+        color: #FF2D8A;
+        margin-bottom: 12px;
+    }
+    .info-card h4 {
+        font-size: 20px;
+        font-weight: 800;
+        color: #1A0A12;
+        margin-bottom: 4px;
+    }
+    .info-card p {
+        font-size: 11px;
+        color: #7B6B74;
+    }
+    
+    /* Sections */
+    .about-section {
+        background: white;
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #FFE8F3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .section-title i {
+        color: #FF2D8A;
+        font-size: 20px;
+    }
+    
+    /* Description */
+    .description-text {
+        font-size: 14px;
+        color: #4A5568;
+        line-height: 1.7;
+        margin-bottom: 16px;
+    }
+    
+    /* Feature List */
+    .feature-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    @media (min-width: 600px) {
+        .feature-list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px;
+        background: #FFF4F9;
+        border-radius: 16px;
+        transition: all 0.3s;
+    }
+    .feature-item:hover {
+        background: #FFE8F3;
+        transform: translateX(4px);
+    }
+    .feature-icon {
+        width: 44px;
+        height: 44px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .feature-icon i {
+        font-size: 20px;
+        color: #FF2D8A;
+    }
+    .feature-text h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 4px;
+    }
+    .feature-text p {
+        font-size: 11px;
+        color: #7B6B74;
+    }
+    
+    /* Tech Stack */
+    .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+    }
+    .tech-badge {
+        background: #FFE8F3;
+        padding: 6px 16px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #FF2D8A;
+    }
+    
+    /* Team Grid */
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    @media (min-width: 600px) {
+        .team-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    .team-member {
+        text-align: center;
+        padding: 16px;
+        background: #FFF4F9;
+        border-radius: 20px;
+        transition: all 0.3s;
+    }
+    .team-member:hover {
+        transform: translateY(-4px);
+        background: #FFE8F3;
+    }
+    .team-avatar {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+    }
+    .team-avatar i {
+        font-size: 30px;
+        color: white;
+    }
+    .team-member h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 4px;
+    }
+    .team-member p {
+        font-size: 11px;
+        color: #7B6B74;
+    }
+    
+    /* Update Log */
+    .update-item {
+        display: flex;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid #F0E6EC;
+    }
+    .update-item:last-child {
+        border-bottom: none;
+    }
+    .update-version {
+        font-weight: 800;
+        color: #FF2D8A;
+        min-width: 70px;
+        font-size: 13px;
+    }
+    .update-content {
+        flex: 1;
+    }
+    .update-title {
+        font-weight: 600;
+        font-size: 13px;
+        color: #1A0A12;
+        margin-bottom: 4px;
+    }
+    .update-desc {
+        font-size: 11px;
+        color: #7B6B74;
+    }
+    
+    /* Social Links */
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 16px;
+    }
+    .social-link {
+        width: 44px;
+        height: 44px;
+        background: #FFE8F3;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FF2D8A;
+        font-size: 20px;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+    .social-link:hover {
+        background: #FF2D8A;
+        color: white;
+        transform: translateY(-3px);
+    }
+    
+    /* Rating Stars */
+    .rating-stars {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 16px 0;
+    }
+    .rating-stars i {
+        font-size: 24px;
+        color: #FFB800;
+    }
+    .rating-text {
+        text-align: center;
+        font-size: 13px;
+        color: #7B6B74;
+        margin-bottom: 16px;
+    }
+    .rate-btn {
+        display: block;
+        width: 100%;
+        max-width: 200px;
+        margin: 0 auto;
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-align: center;
+        text-decoration: none;
+    }
+    .rate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255,45,138,0.3);
+    }
+    
+    /* Toast */
+    .toast-message {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1A0A12;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <!-- Header -->
+    <div class="about-header">
+        <div class="logo-icon">
+            <i class="fa-solid fa-makeup"></i>
+        </div>
+        <h1>Maybelline Catalog Store</h1>
+        <p>Platform belanja kosmetik terpercaya</p>
+        <div class="version-badge">
+            <i class="fa-regular fa-gem"></i> Version 2.0.0
+        </div>
+    </div>
+    
+    <!-- Info Cards -->
+    <div class="info-cards">
+        <div class="info-card">
+            <i class="fa-regular fa-calendar"></i>
+            <h4>2024</h4>
+            <p>Tahun Berdiri</p>
+        </div>
+        <div class="info-card">
+            <i class="fa-regular fa-user"></i>
+            <h4>10K+</h4>
+            <p>Pengguna Aktif</p>
+        </div>
+        <div class="info-card">
+            <i class="fa-regular fa-box"></i>
+            <h4>500+</h4>
+            <p>Produk</p>
+        </div>
+        <div class="info-card">
+            <i class="fa-regular fa-star"></i>
+            <h4>4.8</h4>
+            <p>Rating</p>
+        </div>
+    </div>
+    
+    <!-- Tentang Aplikasi -->
+    <div class="about-section">
+        <div class="section-title">
+            <i class="fa-regular fa-circle-info"></i>
+            <span>Tentang Aplikasi</span>
+        </div>
+        <p class="description-text">
+            Maybelline Catalog Store adalah platform e-commerce khusus kosmetik yang menyediakan berbagai produk 
+            Maybelline original dengan harga terbaik. Kami berkomitmen untuk memberikan pengalaman belanja online 
+            yang aman, nyaman, dan menyenangkan bagi para pecinta kecantikan di Indonesia.
+        </p>
+        <p class="description-text">
+            Didirikan pada tahun 2024, aplikasi ini hadir untuk memudahkan Anda menemukan produk Maybelline 
+            favorit tanpa harus keluar rumah. Dengan sistem yang terintegrasi, Anda dapat melacak pesanan, 
+            mengelola alamat, hingga mendapatkan poin reward setiap berbelanja.
+        </p>
+    </div>
+    
+    <!-- Fitur Unggulan -->
+    <div class="about-section">
+        <div class="section-title">
+            <i class="fa-regular fa-star"></i>
+            <span>Fitur Unggulan</span>
+        </div>
+        <div class="feature-list">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <div class="feature-text">
+                    <h4>Pengiriman Cepat</h4>
+                    <p>Lacak pesanan secara real-time</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                <div class="feature-text">
+                    <h4>Produk Original</h4>
+                    <p>100% produk asli Maybelline</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-wallet"></i></div>
+                <div class="feature-text">
+                    <h4>Poin Reward</h4>
+                    <p>Dapatkan poin setiap belanja</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-regular fa-message"></i></div>
+                <div class="feature-text">
+                    <h4>Customer Support</h4>
+                    <p>Layanan pelanggan 24/7</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-credit-card"></i></div>
+                <div class="feature-text">
+                    <h4>Banyak Metode Bayar</h4>
+                    <p>Transfer, e-wallet, COD</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-regular fa-heart"></i></div>
+                <div class="feature-text">
+                    <h4>Wishlist</h4>
+                    <p>Simpan produk favorit</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Teknologi -->
+    <div class="about-section">
+        <div class="section-title">
+            <i class="fa-solid fa-code"></i>
+            <span>Teknologi yang Digunakan</span>
+        </div>
+        <div class="tech-stack">
+            <span class="tech-badge">Django</span>
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">Bootstrap</span>
+            <span class="tech-badge">SQLite</span>
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">REST API</span>
+        </div>
+    </div>
+    
+    <!-- Tim Pengembang -->
+    <div class="about-section">
+        <div class="section-title">
+            <i class="fa-regular fa-user-group"></i>
+            <span>Tim Pengembang</span>
+        </div>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-avatar"><i class="fa-solid fa-user"></i></div>
+                <h4>Tim Developer</h4>
+                <p>Full Stack Developer</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar"><i class="fa-solid fa-palette"></i></div>
+                <h4>Tim Desainer</h4>
+                <p>UI/UX Designer</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar"><i class="fa-solid fa-headset"></i></div>
+                <h4>Tim Support</h4>
+                <p>Customer Service</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Update Log -->
+    <div class="about-section">
+        <div class="section-title">
+            <i class="fa-regular fa-clock"></i>
+            <span>Riwayat Update</span>
+        </div>
+        <div class="update-item">
+            <div class="update-version">v2.0.0</div>
+            <div class="update-content">
+                <div class="update-title">Major Update - Juni 2024</div>
+                <div class="update-desc">Penambahan fitur keranjang, sistem poin reward, dan peningkatan UI</div>
+            </div>
+        </div>
+        <div class="update-item">
+            <div class="update-version">v1.5.0</div>
+            <div class="update-content">
+                <div class="update-title">Update Fitur - Mei 2024</div>
+                <div class="update-desc">Menambahkan fitur wishlist dan metode pembayaran COD</div>
+            </div>
+        </div>
+        <div class="update-item">
+            <div class="update-version">v1.0.0</div>
+            <div class="update-content">
+                <div class="update-title">Launching Aplikasi - April 2024</div>
+                <div class="update-desc">Rilis perdana aplikasi Maybelline Catalog Store</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rating & Review -->
+    <div class="about-section">
+        <div class="section-title">
+            <i class="fa-regular fa-star"></i>
+            <span>Rating & Review</span>
+        </div>
+        <div class="rating-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-alt"></i>
+        </div>
+        <div class="rating-text">
+            Rating 4.8/5 dari 2.500+ pengguna
+        </div>
+        <button class="rate-btn" onclick="rateApp()">
+            <i class="fa-regular fa-star"></i> Beri Rating Aplikasi
+        </button>
+    </div>
+    
+    <!-- Social Media -->
+    <div class="about-section">
+        <div class="section-title">
+            <i class="fa-regular fa-share-nodes"></i>
+            <span>Ikuti Kami</span>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/maybelline/" target="_blank" class="social-link">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com/@maybelline" target="_blank" class="social-link">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="https://www.facebook.com/maybelline" target="_blank" class="social-link">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="https://www.youtube.com/@maybelline" target="_blank" class="social-link">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://twitter.com/maybelline" target="_blank" class="social-link">
+                <i class="fa-brands fa-twitter"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Message -->
+<div class="toast-message" id="toastMessage">✓ Terima kasih atas rating Anda!</div>
+
+<script>
+function rateApp() {
+    showToast('⭐ Terima kasih telah memberikan rating!');
+}
+
+function showToast(message) {
+    var toast = document.getElementById('toastMessage');
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    setTimeout(function() {
+        toast.style.opacity = '0';
+    }, 2500);
+}
+</script>
+{% endblock %}

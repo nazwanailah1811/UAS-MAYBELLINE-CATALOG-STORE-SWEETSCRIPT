@@ -1,0 +1,270 @@
+{% extends 'base_customer.html' %}
+{% load static %}
+
+{% block title %}Metode Pembayaran - Maybelline{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px 22px;
+        padding-bottom: 100px;
+    }
+
+    .payment-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .payment-header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 8px;
+    }
+
+    .payment-header p {
+        font-size: 14px;
+        color: #7B6B74;
+    }
+
+    .payment-method-card {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: all 0.3s;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+
+    .payment-method-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(255,45,138,0.12);
+    }
+
+    .payment-method-card.active {
+        border-color: #FF2D8A;
+        background: #FFF4F9;
+    }
+
+    .payment-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .payment-icon i {
+        font-size: 24px;
+    }
+
+    .payment-info {
+        flex: 1;
+    }
+
+    .payment-info h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1A0A12;
+        margin-bottom: 4px;
+    }
+
+    .payment-info p {
+        font-size: 12px;
+        color: #7B6B74;
+    }
+
+    .payment-check {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2px solid #EDD8E5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 14px;
+        flex-shrink: 0;
+        transition: all 0.3s;
+    }
+
+    .payment-method-card.active .payment-check {
+        background: #FF2D8A;
+        border-color: #FF2D8A;
+    }
+
+    .save-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #FF2D8A, #FF6FB1);
+        color: white;
+        border: none;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 20px;
+    }
+
+    .save-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,45,138,0.3);
+    }
+
+    .toast-message {
+        position: fixed;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1A0A12;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="payment-container">
+    <div class="payment-header">
+        <h1>💳 Metode Pembayaran</h1>
+        <p>Pilih metode pembayaran favorit Anda</p>
+    </div>
+
+    <!-- GoPay -->
+    <div class="payment-method-card active" onclick="selectMethod(this)">
+        <div class="payment-icon" style="background:#E8F5E9;">
+            <i class="fa-solid fa-wallet" style="color: #00C853;"></i>
+        </div>
+        <div class="payment-info">
+            <h4>GoPay</h4>
+            <p>QRIS / Saldo GoPay</p>
+        </div>
+        <div class="payment-check">
+            <i class="fa-solid fa-check"></i>
+        </div>
+    </div>
+
+    <!-- BCA -->
+    <div class="payment-method-card" onclick="selectMethod(this)">
+        <div class="payment-icon" style="background:#E3F2FD;">
+            <i class="fa-solid fa-building-columns" style="color: #2962FF;"></i>
+        </div>
+        <div class="payment-info">
+            <h4>BCA Virtual Account</h4>
+            <p>ATM / M-BCA / KLIKBCA</p>
+        </div>
+        <div class="payment-check">
+            <i class="fa-solid fa-check"></i>
+        </div>
+    </div>
+
+    <!-- Mandiri -->
+    <div class="payment-method-card" onclick="selectMethod(this)">
+        <div class="payment-icon" style="background:#FFF3E0;">
+            <i class="fa-solid fa-landmark" style="color: #FF6D00;"></i>
+        </div>
+        <div class="payment-info">
+            <h4>Mandiri Virtual Account</h4>
+            <p>ATM / Livin' Mandiri</p>
+        </div>
+        <div class="payment-check">
+            <i class="fa-solid fa-check"></i>
+        </div>
+    </div>
+
+    <!-- Alfamart -->
+    <div class="payment-method-card" onclick="selectMethod(this)">
+        <div class="payment-icon" style="background:#E8EAF6;">
+            <i class="fa-solid fa-store" style="color: #5C6BC0;"></i>
+        </div>
+        <div class="payment-info">
+            <h4>Alfamart</h4>
+            <p>Bayar di gerai Alfamart</p>
+        </div>
+        <div class="payment-check">
+            <i class="fa-solid fa-check"></i>
+        </div>
+    </div>
+
+    <!-- COD -->
+    <div class="payment-method-card" onclick="selectMethod(this)">
+        <div class="payment-icon" style="background:#E8F5E9;">
+            <i class="fa-solid fa-truck-fast" style="color: #00C853;"></i>
+        </div>
+        <div class="payment-info">
+            <h4>COD (Bayar di Tempat)</h4>
+            <p>Bayar saat pesanan tiba</p>
+        </div>
+        <div class="payment-check">
+            <i class="fa-solid fa-check"></i>
+        </div>
+    </div>
+
+    <button class="save-btn" onclick="savePaymentMethod()">
+        <i class="fa-solid fa-check-circle"></i> Simpan Metode Pembayaran
+    </button>
+</div>
+
+<div class="toast-message" id="toastMessage">✅ Metode pembayaran berhasil disimpan!</div>
+
+<script>
+function selectMethod(el) {
+    // Hapus class active dari semua card
+    document.querySelectorAll('.payment-method-card').forEach(function(card) {
+        card.classList.remove('active');
+    });
+    // Tambahkan class active ke card yang dipilih
+    el.classList.add('active');
+}
+
+function savePaymentMethod() {
+    var selected = document.querySelector('.payment-method-card.active');
+    var methodName = selected ? selected.querySelector('.payment-info h4').textContent : 'GoPay';
+    
+    // Simpan ke localStorage
+    localStorage.setItem('paymentMethod', methodName);
+    
+    // Tampilkan toast
+    var toast = document.getElementById('toastMessage');
+    toast.textContent = '✅ ' + methodName + ' berhasil disimpan!';
+    toast.style.opacity = '1';
+    
+    setTimeout(function() {
+        toast.style.opacity = '0';
+    }, 2500);
+}
+
+// Load metode yang tersimpan
+document.addEventListener('DOMContentLoaded', function() {
+    var savedMethod = localStorage.getItem('paymentMethod');
+    if (savedMethod) {
+        var cards = document.querySelectorAll('.payment-method-card');
+        cards.forEach(function(card) {
+            var name = card.querySelector('.payment-info h4').textContent;
+            if (name === savedMethod) {
+                card.classList.add('active');
+            } else {
+                card.classList.remove('active');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
